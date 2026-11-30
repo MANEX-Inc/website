@@ -1288,3 +1288,189 @@ footer::after{font-weight:800;letter-spacing:-.06em;-webkit-text-stroke:1px rgba
 html,body,h1,h2,h3,h4,h5,h6,p,a,li,dt,dd,span,em,strong,blockquote,label,input,button,select,textarea,summary,figcaption,small,b,i,u,code,kbd{font-family:var(--font)}
 h1,h2,h3,h4,h5,h6,.nav-logo,.app-name,.what,.faq summary,.btn,.dock button,.pal li,.ticker span,.anniv-num,.step-num,.footer-col h4,.eyebrow{font-family:var(--display)}
 code,kbd,.code-block,.key-value{font-family:var(--mono)}
+
+
+/* ============================================================
+   v17 — LIQUID GLASS: refractive edges, specular sheen,
+   caustic blobs, light-refraction nav pill & gloss buttons
+   ============================================================ */
+:root{
+  /* liquid material tokens */
+  --liquid-tint:rgba(30,33,42,.42);
+  --liquid-tint-hi:rgba(46,50,62,.5);
+  --liquid-blur:blur(30px) saturate(180%) brightness(1.08);
+  --liquid-edge:rgba(255,255,255,.16);
+  --liquid-glow:rgba(229,36,44,.35);
+  --liquid-lift:
+    inset 0 1px 0 rgba(255,255,255,.16),                       /* top meniscus highlight */
+    inset 0 -1px 0 rgba(255,255,255,.05),                      /* bottom caustic line */
+    inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(255,255,255,.06),
+    0 2px 6px rgba(0,0,0,.35),
+    0 30px 60px -24px rgba(0,0,0,.7);
+  --liquid-lift-hi:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    inset 1px 0 0 rgba(255,255,255,.09),inset -1px 0 0 rgba(255,255,255,.09),
+    0 4px 12px rgba(0,0,0,.4),
+    0 40px 80px -28px rgba(0,0,0,.8),
+    0 0 0 1px rgba(229,36,44,.12);
+}
+
+/* ---------- Caustic light blobs drifting behind the glass ---------- */
+@keyframes drift-a{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.15)}100%{transform:translate3d(0,0,0) scale(1)}}
+@keyframes drift-b{0%{transform:translate3d(0,0,0) scale(1.1)}50%{transform:translate3d(-5vw,-6vh,0) scale(.95)}100%{transform:translate3d(0,0,0) scale(1.1)}}
+@keyframes drift-c{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(4vw,-5vh,0)}100%{transform:translate3d(0,0,0)}}
+body::before{
+  background:
+   radial-gradient(54vmax 42vmax at 4% -6%,rgba(229,36,44,.26),transparent 68%),
+   radial-gradient(44vmax 44vmax at 102% 2%,rgba(150,160,190,.18),transparent 70%),
+   radial-gradient(62vmax 52vmax at 48% 114%,rgba(84,94,126,.34),transparent 72%),
+   radial-gradient(26vmax 26vmax at 86% 58%,rgba(229,36,44,.10),transparent 70%),
+   #0d0e13;
+}
+/* a moving chroma layer: pure decorative caustics, sits under all content */
+main,.page{position:relative}
+body{isolation:auto}
+.caustics{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.55;will-change:transform}
+.caustics i{position:absolute;display:block;border-radius:50%}
+.caustics i:nth-child(1){width:44vmax;height:34vmax;left:-6%;top:-4%;background:radial-gradient(closest-side,rgba(229,36,44,.5),transparent 70%);animation:drift-a 26s ease-in-out infinite}
+.caustics i:nth-child(2){width:38vmax;height:38vmax;right:-8%;top:18%;background:radial-gradient(closest-side,rgba(120,150,255,.34),transparent 70%);animation:drift-b 32s ease-in-out infinite}
+.caustics i:nth-child(3){width:50vmax;height:30vmax;left:26%;bottom:-14%;background:radial-gradient(closest-side,rgba(255,120,140,.28),transparent 70%);animation:drift-c 38s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.caustics i{animation:none}}
+
+/* ---------- Liquid panes: every glass surface gets refraction + sheen ---------- */
+.principle,.app,.card,.step,.discord-embed,.hero-shot,.key-value,.showcase-visual,.timeline li,.volt,.cta-banner,.faq details,.anniv-panel{
+  position:relative;overflow:hidden;isolation:isolate;
+  background-color:var(--liquid-tint)!important;
+  border:1px solid var(--liquid-edge)!important;
+  backdrop-filter:var(--liquid-blur)!important;-webkit-backdrop-filter:var(--liquid-blur)!important;
+  box-shadow:var(--liquid-lift)!important;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),background-color .3s,border-color .3s;
+}
+/* specular streak: a soft diagonal gloss band across each pane */
+.principle::before,.app::before,.card::before,.step::before,.discord-embed::before,.hero-shot::before,.key-value::before,
+.showcase-visual::before,.timeline li::before,.volt::before,.cta-banner::before,.faq details::before,.anniv-panel::before{
+  content:"";position:absolute;inset:-45% -15%;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 44%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.09) 56%,transparent 70%);
+  transform:translateX(-38%);transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity .5s;opacity:.7;
+}
+/* refracted rim-light that blooms from the cursor-following highlight */
+.principle::after,.app::after,.card::after,.step::after,.discord-embed::after,.hero-shot::after,.key-value::after,
+.showcase-visual::after,.timeline li::after,.volt::after,.cta-banner::after,.faq details::after,.anniv-panel::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),rgba(229,36,44,.10) 42%,transparent 66%);
+  transition:opacity .5s;
+}
+.principle>*,.app>*,.card>*,.step>*,.discord-embed>*,.key-value>*,.timeline li>*,.volt>*,.cta-banner>*,.faq details>*{position:relative;z-index:2}
+.principle:hover,.app:hover,.card:hover,.step:hover,.timeline li:hover,.discord-embed:hover,.volt:hover,.cta-banner:hover{
+  transform:translateY(-6px);
+  background-color:var(--liquid-tint-hi)!important;
+  box-shadow:var(--liquid-lift-hi)!important;
+}
+.principle:hover::before,.app:hover::before,.card:hover::before,.step:hover::before,.discord-embed:hover::before,
+.hero-shot:hover::before,.key-value:hover::before,.showcase-visual:hover::before,.timeline li:hover::before,
+.volt:hover::before,.cta-banner:hover::before,.faq details:hover::before,.anniv-panel:hover::before{transform:translateX(38%);opacity:1}
+.principle:hover::after,.app:hover::after,.card:hover::after,.step:hover::after,.timeline li:hover::after,.volt:hover::after,.cta-banner:hover::after{opacity:1}
+
+/* ---------- Liquid navigation: droplet indicator that slides between links ---------- */
+.topbar .wrap{
+  background-color:rgba(22,24,32,.42)!important;
+  border:1px solid var(--liquid-edge)!important;
+  backdrop-filter:blur(44px) saturate(190%) brightness(1.12)!important;-webkit-backdrop-filter:blur(44px) saturate(190%) brightness(1.12)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.05),0 24px 60px -20px rgba(0,0,0,.75)!important;
+  overflow:hidden;isolation:isolate;
+}
+.topbar .wrap::before{ /* gloss cap */
+  content:"";position:absolute;left:8%;right:8%;top:0;height:50%;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent);
+}
+.nav-links{position:relative}
+.nav-drop{display:none}
+.nav-item{background:transparent!important;position:relative;z-index:2}
+.nav-item.active{background:transparent!important;box-shadow:none!important;color:#fff}
+.nav-item.active::before{
+  content:"";position:absolute;inset:-2px -4px;z-index:-1;border-radius:999px;
+  background:linear-gradient(160deg,rgba(229,36,44,.55),rgba(229,36,44,.28));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -6px rgba(229,36,44,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.nav-item:not(.nav-cta):hover::before{
+  content:"";position:absolute;inset:-2px -4px;z-index:-1;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+/* ---------- Buttons with liquid gloss (Apple-vision-style capsule) ---------- */
+.btn{position:relative;overflow:hidden;border-radius:999px!important;isolation:isolate;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 28px -10px rgba(0,0,0,.6)!important;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,filter .3s}
+.btn::before{content:"";position:absolute;inset:0 0 55% 0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.06));mix-blend-mode:screen}
+.btn::after{content:"";position:absolute;top:-60%;left:-30%;width:35%;height:220%;pointer-events:none;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);opacity:0;transition:opacity .2s,left .8s cubic-bezier(.22,1,.36,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::after{opacity:1;left:110%}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background-image:linear-gradient(180deg,#e8464e,var(--crimson))!important;background-color:var(--crimson)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.3),0 12px 30px -8px rgba(229,36,44,.55)!important}
+.btn-secondary,.btn.ghost{background-color:rgba(255,255,255,.08)!important;background-image:none!important;
+  border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+
+/* ---------- Hero shot: thick liquid lens frame ---------- */
+.hero-shot{padding:12px!important;border-radius:26px!important}
+.hero-shot img{border-radius:16px}
+.hero-shot::after{border-radius:26px}
+
+/* ---------- FAQ as stacked liquid capsules ---------- */
+.faq details{border-radius:18px!important;margin-bottom:12px;padding:0 22px}
+.faq summary{min-height:62px;font-weight:700}
+.faq details[open]{background-color:rgba(52,56,68,.55)!important;box-shadow:var(--liquid-lift-hi)!important}
+.faq details[open]::after{opacity:1}
+
+/* ---------- CTA / volt banners: deeper colored liquid ---------- */
+.volt,.cta-banner{border-radius:28px!important;
+  background-image:radial-gradient(120% 140% at 12% 0%,rgba(229,36,44,.30),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(120,150,255,.14),transparent 60%)!important}
+.cta-banner h2{letter-spacing:-.035em}
+
+/* ---------- Command palette & dock: wet glass ---------- */
+.pal{border:1px solid var(--liquid-edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 60px 120px -20px rgba(0,0,0,.9)!important;
+  backdrop-filter:blur(50px) saturate(190%) brightness(1.1)!important;-webkit-backdrop-filter:blur(50px) saturate(190%) brightness(1.1)!important}
+.dock button{border-radius:999px!important;border:1px solid var(--liquid-edge)!important;
+  background-color:rgba(22,24,32,.55)!important;backdrop-filter:var(--liquid-blur)!important;-webkit-backdrop-filter:var(--liquid-blur)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px -10px rgba(0,0,0,.7)!important;overflow:hidden;position:relative}
+.dock button::before{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);pointer-events:none;border-radius:inherit}
+.next-hint{border-radius:999px!important;border:1px solid var(--liquid-edge)!important;box-shadow:var(--liquid-lift)!important}
+
+/* ---------- Footer: liquid slab ---------- */
+footer{background-color:rgba(16,17,23,.55)!important;backdrop-filter:blur(40px) saturate(170%) brightness(1.05)!important;
+  -webkit-backdrop-filter:blur(40px) saturate(170%) brightness(1.05)!important;border-top:1px solid var(--liquid-edge)!important}
+
+/* ---------- Scroll progress: liquid mercury line ---------- */
+.scroll-progress{height:3px;background:linear-gradient(90deg,var(--crimson),#ff8a90 45%,var(--crimson-hi));
+  box-shadow:0 0 14px rgba(229,36,44,.7),0 0 4px rgba(255,255,255,.4)}
+
+/* ---------- Ticker inside frosted tube ---------- */
+.ticker{border-block:1px solid var(--liquid-edge);background:rgba(255,255,255,.03);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* ---------- Mobile: keep it smooth, drop heavy fx where costly ---------- */
+@media(max-width:900px){
+  .principle,.app,.card,.step,.discord-embed,.hero-shot,.key-value,.showcase-visual,.timeline li,.volt,.cta-banner,.faq details{
+    backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important}
+  .principle::before,.app::before,.card::before,.step::before{display:none}
+  .caustics{filter:blur(40px);opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn::after{display:none}
+  .principle,.app,.card,.step,.timeline li,.volt,.cta-banner{transition:box-shadow .3s,border-color .3s}
+}
+
+/* v17b — morphing nav droplet (element injected by site.js) */
+.nav-drop{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1;opacity:0;
+  border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px -8px rgba(0,0,0,.6);
+  backdrop-filter:blur(8px) saturate(160%);-webkit-backdrop-filter:blur(8px) saturate(160%);
+  transition:left .45s cubic-bezier(.34,1.4,.4,1),top .45s cubic-bezier(.34,1.4,.4,1),width .4s cubic-bezier(.34,1.4,.4,1),height .4s cubic-bezier(.34,1.4,.4,1),opacity .25s}
+.nav-drop.on{opacity:1}
+@media(max-width:860px){.nav-drop{display:none!important}}

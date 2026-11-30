@@ -333,3 +333,39 @@
 
   window.addEventListener('touchend', reset, { passive: true });
 })();
+
+/* ---------- v17-liquid: cursor refraction on glass panes + sliding nav droplet ---------- */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var fine = !window.matchMedia || matchMedia('(pointer:fine)').matches;
+  /* pointer-driven specular highlight inside panes (::after reads --mx/--my) */
+  if (!reduce && fine) {
+    var sel = '.principle,.app,.card,.step,.discord-embed,.hero-shot,.key-value,.showcase-visual,.timeline li,.volt,.cta-banner,.faq details';
+    document.addEventListener('pointermove', function(e){
+      var el = e.target.closest ? e.target.closest(sel) : null;
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, {passive:true});
+  }
+  /* liquid droplet that morphs between nav links on hover */
+  try {
+    var links = document.querySelector('.nav-links');
+    if (links && !document.getElementById('navDrop') && fine && !reduce) {
+      var drop = document.createElement('span');
+      drop.id = 'navDrop'; drop.className = 'nav-drop';
+      links.appendChild(drop);
+      var items = links.querySelectorAll('.nav-item:not(.nav-cta)');
+      var hideT;
+      function place(el){
+        var a = el.getBoundingClientRect(), b = links.getBoundingClientRect();
+        drop.style.cssText = 'display:block;left:'+(a.left-b.left)+'px;top:'+(a.top-b.top)+'px;width:'+a.width+'px;height:'+a.height+'px;';
+      }
+      items.forEach(function(el){
+        el.addEventListener('pointerenter', function(){ clearTimeout(hideT); drop.classList.add('on'); place(el); });
+      });
+      links.addEventListener('pointerleave', function(){ hideT = setTimeout(function(){ drop.classList.remove('on'); }, 160); });
+    }
+  } catch(e){}
+})();
