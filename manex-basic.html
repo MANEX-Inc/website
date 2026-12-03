@@ -1,323 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<script>document.documentElement.classList.add('js');</script>
-<title>MANEX Basic Documentation | MANEX Labs</title>
-<meta name="description" content="Documentation for MANEX Basic, a small, readable programming language by MANEX Labs with a real interpreter, debugger, UI renderer, and an optional Studio IDE.">
-<meta name="theme-color" content="#0b0b0d">
-<meta property="og:title" content="MANEX Basic Documentation | MANEX Labs">
-<meta property="og:description" content="A small, readable language with a real interpreter, debugger, and UI renderer.">
-<meta property="og:type" content="website">
-<link rel="icon" href="logo.png" type="image/png">
-<link rel="apple-touch-icon" href="logo.png">
-<style>
-:root{
-  color-scheme:dark;
-  --bg:#0b0b0d;
-  --surface:rgba(255,255,255,.035);
-  --surface-2:rgba(255,255,255,.065);
-  --stroke:rgba(255,255,255,.085);
-  --stroke-2:rgba(255,255,255,.16);
-  --text:#f5f5f7;
-  --text-2:#a1a1a8;
-  --text-3:#6e6e76;
-  --accent:#e5242c;
-  --accent-hi:#f0474e;
-  --accent-text:#f27a80;
-  --code-bg:#080809;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono",monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:110px}
-body{
-  margin:0;min-height:100vh;font:17px/1.65 var(--sans);color:var(--text);background:var(--bg);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
-body::before{
-  content:"";position:fixed;inset:0 0 auto 0;height:80vh;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(56rem 30rem at 50% -10%,rgba(229,36,44,.18),transparent 70%),
-    radial-gradient(40rem 26rem at 100% 0%,rgba(140,140,170,.10),transparent 70%);
-}
-a{color:var(--accent-text);text-decoration:none;transition:color .2s var(--ease)}
-a:hover{color:#ffb3b6}
-img{display:block;max-width:100%}
-h1,h2,h3,h4{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.12;font-weight:700}
-p{margin:0 0 1.1em}
-:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px;border-radius:8px}
-::selection{background:rgba(229,36,44,.45);color:#fff}
-code{font:.88em var(--mono)}
-p code,li code,td code,h2 code,h3 code,summary code{background:var(--surface-2);padding:.12em .42em;border-radius:6px;color:#ececf1;border:1px solid var(--stroke)}
+    <meta name="google-site-verification" content="mHJNDv8RBPXiSzrul7kGbyPWmKvSy2_yMdU9v67b-m4" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANEX Basic Documentation | MANEX Labs</title>
+    <meta name="description" content="Documentation for MANEX Basic, a small, readable programming language by MANEX Labs with a real interpreter, debugger, and UI renderer." />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:title" content="MANEX Basic Documentation | MANEX Labs" />
+    <meta property="og:description" content="A small, readable language with a real interpreter, debugger, and UI renderer." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://manextech.s.gy/assets/manex-basic.html" />
+    <link rel="canonical" href="https://manextech.s.gy/assets/manex-basic.html" />
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <style>
+        /* MANEX Basic docs page: uses the site stylesheet for header, footer, buttons and tokens */
+        .d-hero{text-align:center;padding:88px 0 64px}
+        .d-hero .d-kicker{display:inline-block;font-size:14px;font-weight:600;color:var(--crimson-text);margin-bottom:16px}
+        .d-hero h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.045em;line-height:.98;margin-bottom:22px}
+        .d-lede{font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--text-2);max-width:640px;margin:0 auto 32px}
+        .d-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
+        .d-meta span{font-size:13px;color:var(--text-2);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+        .d-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+        .d-window{width:min(860px,100%);margin:60px auto 0;border-radius:20px;overflow:hidden;text-align:left;background:rgba(22,23,30,.75);border:1px solid var(--line-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 60px 120px -40px rgba(0,0,0,.9)}
+        .d-win-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);position:relative}
+        .d-win-top i{width:12px;height:12px;border-radius:50%;display:block}
+        .d-win-top i:nth-child(1){background:#ff5f57}.d-win-top i:nth-child(2){background:#febc2e}.d-win-top i:nth-child(3){background:#28c840}
+        .d-win-top span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:var(--text-3);pointer-events:none}
+        .d-win-body{display:grid;grid-template-columns:1fr 1fr}
+        .d-win-body .d-code{margin:0;border:0;border-radius:0;background:transparent}
+        .d-win-body .d-code-bar{display:none}
+        .d-win-body .d-code pre{padding:26px;font-size:14px}
+        .d-win-out{border-left:1px solid var(--line);padding:26px;font:14px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--text-2);background:rgba(0,0,0,.25)}
+        .d-win-out .d-label{font:600 12px var(--sans, system-ui);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+        .d-win-out .d-ok{color:#9ad5a0}
 
-/* ---------- Glass header ---------- */
-.bar{position:sticky;top:12px;z-index:50;margin:12px auto 0;width:min(1120px,calc(100% - 24px))}
-.bar-in{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0 8px 0 18px;
-  border-radius:999px;border:1px solid var(--stroke-2);
-  background:rgba(30,30,36,.55);
-  backdrop-filter:saturate(180%) blur(28px);-webkit-backdrop-filter:saturate(180%) blur(28px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -24px rgba(0,0,0,.8);
-}
-.brand-wrap{display:flex;align-items:center;min-width:0;flex-shrink:0}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);font:600 16px var(--display);letter-spacing:-.01em;white-space:nowrap}
-.brand img{width:26px;height:26px;object-fit:contain}
-.crumb{color:var(--text-3);font-size:15px;margin-left:6px;white-space:nowrap}
-.crumb::before{content:"/";margin-right:10px;color:var(--text-3);opacity:.6}
-.bar nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
-.bar nav::-webkit-scrollbar{display:none}
-.bar nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
-.bar nav a:hover{color:var(--text);background:rgba(255,255,255,.07)}
-.bar nav a[aria-current="page"]{color:var(--text);background:rgba(255,255,255,.09)}
-.bar nav a.pill{background:var(--accent);color:#fff;font-weight:600;margin-left:6px}
-.bar nav a.pill:hover{background:var(--accent-hi)}
+        .d-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:68px;max-width:1120px;margin:0 auto;padding:72px 24px 120px}
+        .d-side{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:none}
+        .d-side::-webkit-scrollbar{display:none}
+        .d-search{width:100%;height:38px;border-radius:11px;border:1px solid var(--line);background-color:rgba(255,255,255,.035);color:var(--text);font:15px system-ui,sans-serif;padding:0 12px 0 36px;margin-bottom:24px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e6e76' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+        .d-search::placeholder{color:var(--text-3)}
+        .d-search:focus{border-color:var(--line-2)}
+        .d-group{margin-bottom:22px}
+        .d-label{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px 12px}
+        .d-side a{display:block;padding:7px 12px;margin:1px 0;border-radius:9px;color:var(--text-2);font-size:14.5px;position:relative;transition:background .2s,color .2s}
+        .d-side a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+        .d-side a.active{color:var(--text);background:rgba(255,255,255,.09)}
+        .d-side a.active::before{content:"";position:absolute;left:-14px;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:3px;background:var(--crimson)}
+        .d-side [hidden]{display:none!important}
 
-/* ---------- Hero ---------- */
-.hero{text-align:center;padding:96px 24px 72px;max-width:880px;margin:0 auto}
-.kicker{display:inline-block;font-size:14px;font-weight:600;color:var(--accent-text);margin-bottom:18px}
-.hero h1{font-size:clamp(52px,8vw,96px);font-weight:750;letter-spacing:-.05em;line-height:.98;margin-bottom:22px}
-.hero .lede{font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:var(--text-2);max-width:640px;margin:0 auto 34px;letter-spacing:-.01em}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:38px}
-.meta span{font-size:13px;color:var(--text-2);padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--stroke)}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;
-  font:600 16px var(--sans);color:var(--text);border:1px solid var(--stroke-2);background:rgba(255,255,255,.06);
-  transition:transform .3s var(--ease),background .2s,border-color .2s;cursor:pointer;
-}
-.btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:var(--text);transform:translateY(-1px)}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:#fff}
+        .d-doc{min-width:0;max-width:720px}
+        .d-sec{padding-bottom:84px;margin-bottom:84px;border-bottom:1px solid var(--line)}
+        .d-sec:last-of-type{border-bottom:0}
+        .d-sec[hidden]{display:none}
+        .d-sec > h2{font-size:clamp(30px,3.8vw,40px);margin-bottom:18px}
+        .d-sec h3{font-size:21px;margin:48px 0 12px;letter-spacing:-.015em}
+        .d-intro{font-size:18px;line-height:1.55;color:var(--text-2);margin-bottom:26px}
+        .d-doc p,.d-doc li{color:var(--text-2)}
+        .d-doc strong{color:var(--text);font-weight:600}
+        .d-doc ul{padding-left:20px;margin:0 0 1.2em}
+        .d-doc li{margin-bottom:.45em}
+        .d-doc p code,.d-doc li code,.d-doc td code,.d-doc summary code{background:rgba(255,255,255,.07);padding:.12em .4em;border-radius:6px;color:#ececf1;border:1px solid var(--line);font-size:.88em}
 
-/* Hero window */
-.window{
-  width:min(860px,100%);margin:64px auto 0;border-radius:20px;overflow:hidden;text-align:left;
-  background:rgba(22,22,27,.72);border:1px solid var(--stroke-2);
-  backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 60px 120px -40px rgba(0,0,0,.9);
-}
-.window-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--stroke);position:relative}
-.window-top i{width:12px;height:12px;border-radius:50%;display:block}
-.window-top i:nth-child(1){background:#ff5f57}.window-top i:nth-child(2){background:#febc2e}.window-top i:nth-child(3){background:#28c840}
-.window-top span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:var(--text-3);font-weight:500;pointer-events:none}
-.window-body{display:grid;grid-template-columns:1fr 1fr}
-.window-body .code{margin:0;border:0;border-radius:0;background:transparent}
-.window-body .code-bar{display:none}
-.window-body .code pre{padding:26px;font-size:14px}
-.window-out{border-left:1px solid var(--stroke);padding:26px;font:14px/1.7 var(--mono);color:var(--text-2);background:rgba(0,0,0,.25)}
-.window-out .label{font:600 12px var(--sans);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
-.window-out .ok{color:#9ad5a0}
+        .d-code{position:relative;margin:22px 0 30px;border-radius:16px;overflow:hidden;background:#08080a;border:1px solid var(--line)}
+        .d-code-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 10px 9px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+        .d-code-bar .d-lang{font:600 12px system-ui,sans-serif;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
+        .d-copy{font:500 13px system-ui,sans-serif;color:var(--text-2);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+        .d-copy:hover{background:rgba(255,255,255,.08);color:var(--text)}
+        .d-copy.done{color:#9ad5a0;border-color:rgba(154,213,160,.4)}
+        .d-code pre{margin:0;padding:18px 20px;overflow-x:auto;font:14px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#d7d7de;tab-size:4}
+        .t-k{color:#ff8a90}.t-s{color:#a6dca9}.t-n{color:#f5c77a}.t-c{color:#6b6b74;font-style:italic}
 
-/* ---------- Layout ---------- */
-.layout{
-  display:grid;grid-template-columns:220px minmax(0,1fr);gap:72px;
-  max-width:1080px;margin:0 auto;padding:72px 24px 140px;
-}
-.side{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;padding-right:4px;scrollbar-width:none}
-.side::-webkit-scrollbar{display:none}
-.search{
-  width:100%;height:38px;border-radius:11px;border:1px solid var(--stroke);background-color:var(--surface);
-  color:var(--text);font:15px var(--sans);padding:0 12px 0 36px;margin-bottom:24px;outline:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e6e76' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:12px center;transition:border-color .2s,background-color .2s;
-}
-.search::placeholder{color:var(--text-3)}
-.search:focus{border-color:var(--stroke-2);background-color:var(--surface-2)}
-.side-group{margin-bottom:22px}
-.side-label{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px 12px}
-.side a{
-  display:block;padding:7px 12px;margin:1px 0;border-radius:9px;color:var(--text-2);font-size:14.5px;
-  transition:background .2s,color .2s;position:relative;
-}
-.side a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.side a.active{color:var(--text);background:rgba(255,255,255,.09)}
-.side a.active::before{content:"";position:absolute;left:-14px;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:3px;background:var(--accent)}
-.side [hidden]{display:none!important}
+        .d-note{margin:26px 0;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--text-2);font-size:15.5px;line-height:1.6;position:relative}
+        .d-note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--crimson)}
+        .d-note strong{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+        .d-note.warn::before{background:#f5c77a}
 
-/* ---------- Content ---------- */
-.doc{min-width:0;max-width:720px}
-.doc-sec{padding-bottom:88px;margin-bottom:88px;border-bottom:1px solid var(--stroke)}
-.doc-sec:last-of-type{border-bottom:0}
-.doc-sec[hidden]{display:none}
-.doc-sec > h2{font-size:clamp(32px,4vw,42px);margin-bottom:18px}
-.doc-sec h3{font-size:22px;margin:52px 0 12px;letter-spacing:-.015em}
-.doc-sec .intro{font-size:19px;line-height:1.55;color:var(--text-2);margin-bottom:28px;letter-spacing:-.01em}
-.doc p,.doc li{color:var(--text-2)}
-.doc strong{color:var(--text);font-weight:600}
-.doc ul{padding-left:20px;margin:0 0 1.2em}
-.doc li{margin-bottom:.45em}
+        .d-table{margin:22px 0 30px;border:1px solid var(--line);border-radius:16px;overflow-x:auto;background:rgba(255,255,255,.035)}
+        .d-table table{width:100%;border-collapse:collapse;font-size:15px}
+        .d-table th,.d-table td{text-align:left;padding:13px 18px;vertical-align:top;border-bottom:1px solid var(--line)}
+        .d-table th{font-size:12.5px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;background:rgba(255,255,255,.02)}
+        .d-table td{color:var(--text-2)}
+        .d-table td:first-child{color:var(--text);white-space:nowrap}
+        .d-table tr:last-child td{border-bottom:0}
 
-/* Code blocks */
-.code{
-  position:relative;margin:22px 0 30px;border-radius:16px;overflow:hidden;background:var(--code-bg);
-  border:1px solid var(--stroke);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-}
-.code-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 10px 9px 16px;border-bottom:1px solid var(--stroke);background:rgba(255,255,255,.02)}
-.code-bar .lang{font:600 12px var(--sans);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
-.copy{
-  font:500 13px var(--sans);color:var(--text-2);background:transparent;border:1px solid var(--stroke-2);
-  border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;
-}
-.copy:hover{background:rgba(255,255,255,.08);color:var(--text)}
-.copy.done{color:#9ad5a0;border-color:rgba(154,213,160,.4)}
-.code pre{margin:0;padding:18px 20px;overflow-x:auto;font:14px/1.7 var(--mono);color:#d7d7de;tab-size:4;scrollbar-width:thin;scrollbar-color:var(--stroke-2) transparent}
-.t-k{color:#ff8a90}
-.t-s{color:#a6dca9}
-.t-n{color:#f5c77a}
-.t-c{color:#6b6b74;font-style:italic}
+        .d-rules{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 30px;border-top:1px solid var(--line)}
+        .d-rule{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}
+        .d-rule:nth-child(odd){border-right:1px solid var(--line);padding-right:22px}
+        .d-rule:nth-child(even){padding-left:22px}
+        .d-rule h4{font-size:16px;color:var(--text);margin-bottom:6px}
+        .d-rule p{font-size:15px;margin:0;color:var(--text-2);line-height:1.55}
 
-/* Callouts */
-.note{
-  margin:26px 0;padding:16px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--stroke);
-  color:var(--text-2);font-size:16px;line-height:1.6;position:relative;
-}
-.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--accent)}
-.note strong{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
-.note.warn::before{background:#f5c77a}
+        .d-steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 30px}
+        .d-steps li{counter-increment:s;position:relative;padding:0 0 26px 50px;margin:0}
+        .d-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 14px system-ui,sans-serif;color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line-2)}
+        .d-steps li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:38px;bottom:4px;width:1px;background:var(--line)}
+        .d-steps strong{display:block;color:var(--text);margin-bottom:2px}
 
-/* Tables */
-.table{margin:22px 0 32px;border:1px solid var(--stroke);border-radius:16px;overflow-x:auto;background:var(--surface)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:13px 18px;vertical-align:top;border-bottom:1px solid var(--stroke)}
-th{font-size:12.5px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;background:rgba(255,255,255,.02)}
-td{color:var(--text-2)}
-tr:last-child td{border-bottom:0}
-td:first-child{color:var(--text);white-space:nowrap}
+        .d-faq details{border-top:1px solid var(--line)}
+        .d-faq details:last-child{border-bottom:1px solid var(--line)}
+        .d-faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;font-weight:600;color:var(--text);font-size:17px}
+        .d-faq summary::-webkit-details-marker{display:none}
+        .d-faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1.6px solid var(--text-2);border-bottom:1.6px solid var(--text-2);transform:rotate(45deg);transition:transform .3s}
+        .d-faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+        .d-faq details > div{padding:0 0 22px;color:var(--text-2)}
+        .d-faq details p:last-child{margin-bottom:0}
 
-/* Rules grid */
-.rules{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 32px;border-top:1px solid var(--stroke)}
-.rule{padding:20px 22px 22px 0;border-bottom:1px solid var(--stroke)}
-.rule:nth-child(odd){border-right:1px solid var(--stroke);padding-right:22px}
-.rule:nth-child(even){padding-left:22px}
-.rule h4{font-size:16px;color:var(--text);margin-bottom:6px;letter-spacing:-.01em}
-.rule p{font-size:15px;margin:0;color:var(--text-2);line-height:1.55}
+        html.js .d-sec{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+        html.js .d-sec.in{opacity:1;transform:none}
 
-/* Steps */
-.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 30px}
-.steps li{counter-increment:s;position:relative;padding:0 0 26px 52px;margin:0}
-.steps li::before{
-  content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font:600 15px var(--sans);color:var(--text);
-  background:var(--surface-2);border:1px solid var(--stroke-2);
-}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:4px;width:1px;background:var(--stroke)}
-.steps strong{display:block;color:var(--text);margin-bottom:2px}
-
-/* FAQ */
-.faq details{border-top:1px solid var(--stroke)}
-.faq details:last-child{border-bottom:1px solid var(--stroke)}
-.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;font-weight:600;color:var(--text);font-size:17px;letter-spacing:-.01em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1.6px solid var(--text-2);border-bottom:1.6px solid var(--text-2);transform:rotate(45deg);transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
-.faq details > div{padding:0 0 22px;color:var(--text-2)}
-.faq details p:last-child{margin-bottom:0}
-
-/* Reveal motion (only when JS runs) */
-html.js .doc-sec{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-html.js .doc-sec.in{opacity:1;transform:none}
-
-/* ---------- Footer ---------- */
-.footer{border-top:1px solid var(--stroke);padding:64px 24px 48px}
-.footer-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
-.footer-brand p{color:var(--text-3);font-size:14px;max-width:30ch;margin-top:12px}
-.footer h4{font:600 13px var(--sans);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
-.footer ul{list-style:none;margin:0;padding:0}
-.footer li{margin-bottom:8px}
-.footer li a{color:var(--text-2);font-size:14.5px}
-.footer li a:hover{color:var(--text)}
-.footer-bottom{max-width:1080px;margin:44px auto 0;padding-top:24px;border-top:1px solid var(--stroke);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--text-3);font-size:13px}
-.footer-bottom a{color:var(--text-2)}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1040px){
-  .layout{grid-template-columns:190px minmax(0,1fr);gap:48px}
-}
-@media (max-width:920px){
-  .crumb{display:none}
-}
-@media (max-width:860px){
-  .layout{grid-template-columns:1fr;gap:0;padding-top:28px}
-  .side{position:static;max-height:none;overflow:visible;margin:0 -24px 40px;padding:0 24px}
-  .side-inner{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-  .side-inner::-webkit-scrollbar{display:none}
-  .side-group{margin:0;flex:0 0 auto}
-  .side-label{display:none}
-  .side a{white-space:nowrap;background:var(--surface);border:1px solid var(--stroke);margin:0;font-size:14px}
-  .side a.active{background:var(--surface-2)}
-  .side a.active::before{display:none}
-  .search{display:none}
-  .doc{max-width:none}
-  .window-body{grid-template-columns:1fr}
-  .window-out{border-left:0;border-top:1px solid var(--stroke)}
-  .rules{grid-template-columns:1fr}
-  .rule:nth-child(odd){border-right:0;padding-right:0}
-  .rule:nth-child(even){padding-left:0}
-  .footer-in{grid-template-columns:1fr 1fr}
-  .footer-brand{grid-column:1/-1}
-}
-@media (max-width:560px){
-  .hero{padding:64px 20px 48px}
-  .window{margin-top:44px;border-radius:16px}
-  .window-body .code pre{font-size:13px;padding:20px}
-  th,td{padding:11px 12px}
-  table{font-size:14px}
-  .bar-in{padding-left:12px}
-  .brand span{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  html.js .doc-sec{opacity:1;transform:none;transition:none}
-  *{transition-duration:.01ms!important}
-}
-</style>
+        @media (max-width:1040px){ .d-layout{grid-template-columns:180px minmax(0,1fr);gap:44px} }
+        @media (max-width:860px){
+            .d-layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+            .d-side{position:static;max-height:none;overflow:visible;margin:0 -24px 40px;padding:0 24px}
+            .d-side-inner{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+            .d-side-inner::-webkit-scrollbar{display:none}
+            .d-group{margin:0;flex:0 0 auto}
+            .d-label{display:none}
+            .d-side a{white-space:nowrap;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:0;font-size:14px}
+            .d-side a.active::before{display:none}
+            .d-search{display:none}
+            .d-doc{max-width:none}
+            .d-win-body{grid-template-columns:1fr}
+            .d-win-out{border-left:0;border-top:1px solid var(--line)}
+            .d-rules{grid-template-columns:1fr}
+            .d-rule:nth-child(odd){border-right:0;padding-right:0}
+            .d-rule:nth-child(even){padding-left:0}
+        }
+        @media (max-width:560px){
+            .d-hero{padding:60px 0 44px}
+            .d-window{margin-top:44px}
+            .d-win-body .d-code pre{font-size:13px;padding:20px}
+            .d-table th,.d-table td{padding:11px 12px}
+        }
+        @media (prefers-reduced-motion:reduce){
+            html.js .d-sec{opacity:1;transform:none;transition:none}
+            html{scroll-behavior:auto}
+        }
+    </style>
 </head>
 <body>
+<div class="caustics" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header>
+        <input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true" />
+        <nav class="topbar">
+            <div class="wrap">
+                <a class="nav-logo" href="../index.html">
+                    <img src="logo.png" alt="MANEX Labs logo" />
+                    <span>MANEX Labs</span>
+                </a>
+                <label class="nav-toggle" for="nav-check" aria-label="Open menu"><span></span><span></span></label>
+                <ul class="nav-links" id="site-nav">
+                    <li><a class="nav-item" href="../index.html">Home</a></li>
+                    <li><a class="nav-item" href="../products.html">Products</a></li>
+                    <li><a class="nav-item active" href="manex-basic.html" aria-current="page">MANEX Basic</a></li>
+                    <li><a class="nav-item" href="../releases.html">Releases</a></li>
+                    <li><a class="nav-item" href="../about.html">About</a></li>
+                    <li><a class="nav-item" href="../community.html">Community</a></li>
+                    <li><a class="nav-item" href="../cation.html">Cation</a></li>
+                    <li><a class="nav-item nav-cta" href="../download.html">Download</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
 
-<header class="bar">
-  <div class="bar-in">
-    <div class="brand-wrap">
-      <a class="brand" href="../index.html"><img src="logo.png" alt="MANEX Labs logo"><span>MANEX Labs</span></a>
-      <span class="crumb">MANEX Basic docs</span>
-    </div>
-    <nav aria-label="Site">
-      <a href="../index.html">Home</a>
-      <a href="../products.html">Products</a>
-      <a href="manex-basic.html" aria-current="page">MANEX Basic</a>
-      <a href="../releases.html">Releases</a>
-      <a href="../about.html">About</a>
-      <a href="../community.html">Community</a>
-      <a href="../cation.html">Cation</a>
-      <a class="pill" href="../download.html">Download</a>
-    </nav>
-  </div>
-</header>
+    <main>
+        <section class="d-hero">
+            <div class="wrap">
+                <span class="d-kicker">Programming language</span>
+                <h1>MANEX Basic</h1>
+                <p class="d-lede">A small, readable language with a real interpreter, a debugger, and a native UI renderer. Write it with braces, <code>end</code> blocks, or indentation.</p>
+                <div class="d-meta" aria-label="Facts">
+                    <span>Version 0.3</span>
+                    <span>Windows installer, no Python needed</span>
+                    <span>Python 3.10+ for source installs</span>
+                </div>
+                <div class="d-actions">
+                    <a class="btn btn-primary" href="https://github.com/MANEX-Inc/website/releases/download/manex-basic/MANEX-Basic-Setup-0.3.0-x64.exe">Download for Windows</a>
+                    <a class="btn btn-outline" href="#install">Get started</a>
+                </div>
 
-<main>
-  <section class="hero" aria-labelledby="top">
-    <span class="kicker">Programming language</span>
-    <h1 id="top">MANEX Basic</h1>
-    <p class="lede">A small, readable language with a real interpreter, a debugger, and a native UI renderer. Write it with braces, <code>end</code> blocks, or indentation.</p>
-    <div class="meta" aria-label="Facts">
-      <span>Version 0.3</span>
-      <span>Windows installer, no Python needed</span>
-      <span>Python 3.10+ for source installs</span>
-    </div>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/MANEX-Inc/website/releases/download/manex-basic/MANEX-Basic-Setup-0.3.0-x64.exe">Download for Windows</a>
-      <a class="btn" href="#install">Get started</a>
-      <a class="btn" href="#variables">Read the language guide</a>
-    </div>
-
-    <div class="window" role="img" aria-label="Sample MANEX program and its output">
-      <div class="window-top"><i></i><i></i><i></i><span>hello.mbx</span></div>
-      <div class="window-body">
-        <div class="code" data-lang="manex"><pre><code># A first MANEX program
+                <div class="d-window" role="img" aria-label="Sample MANEX program and its output">
+                    <div class="d-win-top"><i></i><i></i><i></i><span>hello.mbx</span></div>
+                    <div class="d-win-body">
+                        <div class="d-code" data-lang="manex"><pre><code># A first MANEX program
 let name = "World"
 
 fn greet(who) {
@@ -325,93 +197,94 @@ fn greet(who) {
 }
 
 print(greet(name))</code></pre></div>
-        <div class="window-out">
-          <div class="label">Output</div>
-          <div class="ok">Hello, World!</div>
-        </div>
-      </div>
-    </div>
-  </section>
+                        <div class="d-win-out">
+                            <div class="d-label">Output</div>
+                            <div class="d-ok">Hello, World!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <div class="layout">
-    <aside class="side" aria-label="Documentation">
-      <input class="search" type="search" placeholder="Filter  /" aria-label="Filter documentation" id="search">
-      <div class="side-inner">
-        <div class="side-group">
-          <p class="side-label">Start</p>
-          <a href="#install">Install</a>
-          <a href="#first-program">First program</a>
-        </div>
-        <div class="side-group">
-          <p class="side-label">Language</p>
-          <a href="#variables">Variables and types</a>
-          <a href="#blocks">Block styles</a>
-          <a href="#functions">Functions</a>
-          <a href="#collections">Collections and loops</a>
-          <a href="#matching">Matching and errors</a>
-          <a href="#classes">Classes and structs</a>
-        </div>
-        <div class="side-group">
-          <p class="side-label">Build</p>
-          <a href="#ui">User interfaces</a>
-          <a href="#javascript">JavaScript</a>
-          <a href="#ai">AI</a>
-          <a href="#python">Python packages</a>
-          <a href="#sql">SQL</a>
-        </div>
-        <div class="side-group">
-          <p class="side-label">Tools</p>
-          <a href="#debugger">Debugger</a>
-          <a href="#studio">Studio</a>
-          <a href="#cli">Command line</a>
-        </div>
-        <div class="side-group">
-          <p class="side-label">Reference</p>
-          <a href="#permissions">Permissions</a>
-          <a href="#security">Security</a>
-          <a href="#faq">FAQ</a>
-          <a href="#troubleshooting">Troubleshooting</a>
-        </div>
-      </div>
-    </aside>
+        <div class="d-layout">
+            <aside class="d-side" aria-label="Documentation">
+                <input class="d-search" type="search" placeholder="Filter  /" aria-label="Filter documentation" id="search">
+                <div class="d-side-inner">
+                    <div class="d-group">
+                        <p class="d-label">Start</p>
+                        <a href="#install">Install</a>
+                        <a href="#first-program">First program</a>
+                    </div>
+                    <div class="d-group">
+                        <p class="d-label">Language</p>
+                        <a href="#variables">Variables and types</a>
+                        <a href="#blocks">Block styles</a>
+                        <a href="#functions">Functions</a>
+                        <a href="#collections">Collections and loops</a>
+                        <a href="#matching">Matching and errors</a>
+                        <a href="#classes">Classes and structs</a>
+                    </div>
+                    <div class="d-group">
+                        <p class="d-label">Build</p>
+                        <a href="#ui">User interfaces</a>
+                        <a href="#javascript">JavaScript</a>
+                        <a href="#ai">AI</a>
+                        <a href="#python">Python packages</a>
+                        <a href="#sql">SQL</a>
+                    </div>
+                    <div class="d-group">
+                        <p class="d-label">Tools</p>
+                        <a href="#debugger">Debugger</a>
+                        <a href="#studio">Studio</a>
+                        <a href="#cli">Command line</a>
+                    </div>
+                    <div class="d-group">
+                        <p class="d-label">Reference</p>
+                        <a href="#permissions">Permissions</a>
+                        <a href="#security">Security</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#troubleshooting">Troubleshooting</a>
+                    </div>
+                </div>
+            </aside>
 
-    <article class="doc">
+            <article class="d-doc">
 
-      <section class="doc-sec" id="install">
-        <h2>Install</h2>
-        <p class="intro">On Windows, the installer gives you MANEX Basic with no Python setup. Elsewhere, MANEX runs from a Python 3.10+ install.</p>
+                <section class="d-sec" id="install">
+                    <h2>Install</h2>
+                    <p class="d-intro">On Windows, the installer gives you MANEX Basic with no Python setup. Elsewhere, MANEX runs from a Python 3.10+ install.</p>
 
-        <div class="rules">
-          <div class="rule"><h4>Windows installer</h4><p>Standalone. Python is not required, and the <code>manex</code> command is ready after setup.</p></div>
-          <div class="rule"><h4>Python 3.10 or later</h4><p>Needed for source and Python-based installs only.</p></div>
-          <div class="rule"><h4>Node.js, optional</h4><p>Needed only for <code>js</code> blocks and the JavaScript runtime.</p></div>
-          <div class="rule"><h4>WebView2, Windows</h4><p>Needed for native UI windows. Windows usually has it already.</p></div>
-        </div>
+                    <div class="d-rules">
+                        <div class="d-rule"><h4>Windows installer</h4><p>Standalone. Python is not required, and the <code>manex</code> command is ready after setup.</p></div>
+                        <div class="d-rule"><h4>Python 3.10 or later</h4><p>Needed for source and Python-based installs only.</p></div>
+                        <div class="d-rule"><h4>Node.js, optional</h4><p>Needed only for <code>js</code> blocks and the JavaScript runtime.</p></div>
+                        <div class="d-rule"><h4>WebView2, Windows</h4><p>Needed for native UI windows. Windows usually has it already.</p></div>
+                    </div>
 
-        <h3>Windows installer</h3>
-        <ol class="steps">
-          <li><strong>Run the installer</strong>Start <code>MANEX-Basic-Setup-0.3.0-x64.exe</code> and follow the prompts. It installs per user, so administrator rights are not needed.</li>
-          <li><strong>Open a new terminal</strong>The installer adds <code>manex</code> to your PATH. Close and reopen any terminal that was already open.</li>
-          <li><strong>Check the install</strong>Run <code>manex --version</code>.</li>
-        </ol>
-        <p>The installer also registers <code>.mbx</code> files so double-clicking one runs it, adds a Start Menu shortcut, and offers an optional desktop shortcut. Uninstalling restores previous file associations and removes the PATH entry.</p>
-        <div class="note"><strong>License</strong>The installer shows the project's MIT License, with MANEX Labs as the copyright holder, for you to review and accept. Third-party components keep their own licenses.</div>
+                    <h3>Windows installer</h3>
+                    <ol class="d-steps">
+                        <li><strong>Run the installer</strong>Start <code>MANEX-Basic-Setup-0.3.0-x64.exe</code> and follow the prompts. It installs per user, so administrator rights are not needed.</li>
+                        <li><strong>Open a new terminal</strong>The installer adds <code>manex</code> to your PATH. Close and reopen any terminal that was already open.</li>
+                        <li><strong>Check the install</strong>Run <code>manex --version</code>.</li>
+                    </ol>
+                    <p>The installer also registers <code>.mbx</code> files so double-clicking one runs it, adds a Start Menu shortcut, and offers an optional desktop shortcut. Uninstalling restores previous file associations and removes the PATH entry.</p>
+                    <div class="d-note"><strong>License</strong>The installer shows the project's MIT License, with MANEX Labs as the copyright holder, for you to review and accept. Third-party components keep their own licenses.</div>
 
-        <h3>From Python</h3>
-        <p>For a Python-based install, run the program through Python. On macOS and Linux, use <code>python3</code>.</p>
-        <div class="code" data-lang="bash"><pre><code>python -m manex --version
+                    <h3>From Python</h3>
+                    <p>For a Python-based install, run the program through Python. On macOS and Linux, use <code>python3</code>.</p>
+                    <div class="d-code" data-lang="bash"><pre><code>python -m manex --version
 python -m manex associate</code></pre></div>
-        <p>On Windows, <code>associate</code> turns on double-click opening for <code>.mbx</code> files. Use <code>unassociate</code> to turn it off.</p>
-      </section>
+                    <p>On Windows, <code>associate</code> turns on double-click opening for <code>.mbx</code> files. Use <code>unassociate</code> to turn it off.</p>
+                </section>
 
-      <section class="doc-sec" id="first-program">
-        <h2>First program</h2>
-        <p class="intro">Create a file, run it, and check it for mistakes without running it.</p>
-        <div class="code" data-lang="bash"><pre><code>manex init hello.mbx
+                <section class="d-sec" id="first-program">
+                    <h2>First program</h2>
+                    <p class="d-intro">Create a file, run it, and check it for mistakes without running it.</p>
+                    <div class="d-code" data-lang="bash"><pre><code>manex init hello.mbx
 manex hello.mbx
 manex check hello.mbx</code></pre></div>
-        <p>A MANEX program is plain text with the <code>.mbx</code> extension. Comments start with <code>#</code>. Here is a complete program:</p>
-        <div class="code" data-lang="manex"><pre><code># Comments start with a hash.
+                    <p>A MANEX program is plain text with the <code>.mbx</code> extension. Comments start with <code>#</code>. Here is a complete program:</p>
+                    <div class="d-code" data-lang="manex"><pre><code># Comments start with a hash.
 let name = "World"
 
 fn greet(who) {
@@ -419,58 +292,58 @@ fn greet(who) {
 }
 
 print(greet(name))</code></pre></div>
-        <p>Run <code>manex terminal</code> to open a MANEX-only terminal, or <code>manex repl</code> to try single lines interactively.</p>
-      </section>
+                    <p>Run <code>manex terminal</code> to open a MANEX-only terminal, or <code>manex repl</code> to try single lines interactively.</p>
+                </section>
 
-      <section class="doc-sec" id="variables">
-        <h2>Variables and types</h2>
-        <p class="intro"><code>let</code> creates a value you can change. <code>const</code> creates one you cannot reassign.</p>
-        <div class="code" data-lang="manex"><pre><code>let age = 25                    # mutable
+                <section class="d-sec" id="variables">
+                    <h2>Variables and types</h2>
+                    <p class="d-intro"><code>let</code> creates a value you can change. <code>const</code> creates one you cannot reassign.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>let age = 25                    # mutable
 const country = "India"         # cannot be reassigned
 let price: number = 9.99        # optional annotation
 let tags = [" beginner ", "code"]
 
 print(type(age), type(tags))</code></pre></div>
-        <p>Annotations such as <code>number</code>, <code>string</code>, <code>bool</code>, <code>list</code>, <code>map</code>, and your own class names are optional. They are hints: the analyzer reports mismatches before the program runs, and the runtime stays flexible.</p>
-      </section>
+                    <p>Annotations such as <code>number</code>, <code>string</code>, <code>bool</code>, <code>list</code>, <code>map</code>, and your own class names are optional. They are hints: the analyzer reports mismatches before the program runs, and the runtime stays flexible.</p>
+                </section>
 
-      <section class="doc-sec" id="blocks">
-        <h2>Block styles</h2>
-        <p class="intro">Three block styles are supported and can be mixed in one file. They all produce the same program.</p>
-        <h3>Braces (recommended)</h3>
-        <p>Braces mark block boundaries explicitly, so your code does not depend on indentation.</p>
-        <div class="code" data-lang="manex"><pre><code>let score = 10
+                <section class="d-sec" id="blocks">
+                    <h2>Block styles</h2>
+                    <p class="d-intro">Three block styles are supported and can be mixed in one file. They all produce the same program.</p>
+                    <h3>Braces (recommended)</h3>
+                    <p>Braces mark block boundaries explicitly, so your code does not depend on indentation.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>let score = 10
 
 if score >= 10 {
     print("Great")
 }</code></pre></div>
-        <h3>End blocks</h3>
-        <p>Classic <code>end</code> blocks also need no indentation.</p>
-        <div class="code" data-lang="manex"><pre><code>if score >= 10
+                    <h3>End blocks</h3>
+                    <p>Classic <code>end</code> blocks also need no indentation.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>if score >= 10
     print("Great")
 end</code></pre></div>
-        <h3>Indentation</h3>
-        <p>The colon and indentation style remains supported for existing code.</p>
-        <div class="code" data-lang="manex"><pre><code>if score >= 10:
+                    <h3>Indentation</h3>
+                    <p>The colon and indentation style remains supported for existing code.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>if score >= 10:
     print("Great")</code></pre></div>
-      </section>
+                </section>
 
-      <section class="doc-sec" id="functions">
-        <h2>Functions</h2>
-        <p class="intro">Functions take optional type hints and default values, and they are ordinary values you can pass around.</p>
-        <div class="code" data-lang="manex"><pre><code>fn total(price: number, tax: number = 0.08) -> number {
+                <section class="d-sec" id="functions">
+                    <h2>Functions</h2>
+                    <p class="d-intro">Functions take optional type hints and default values, and they are ordinary values you can pass around.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>fn total(price: number, tax: number = 0.08) -> number {
     return price + (price * tax)
 }
 
 print(total(100))
 print(total(100, 0.05))</code></pre></div>
-        <p>Because functions are values, you can store them, pass them to other functions, and attach them to interface events.</p>
-      </section>
+                    <p>Because functions are values, you can store them, pass them to other functions, and attach them to interface events.</p>
+                </section>
 
-      <section class="doc-sec" id="collections">
-        <h2>Collections and loops</h2>
-        <p class="intro">Lists, tuples, maps, and sets cover most data. Loops work directly on each of them.</p>
-        <div class="code" data-lang="manex"><pre><code>let fruits = ["apple", "banana", "cherry"]
+                <section class="d-sec" id="collections">
+                    <h2>Collections and loops</h2>
+                    <p class="d-intro">Lists, tuples, maps, and sets cover most data. Loops work directly on each of them.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>let fruits = ["apple", "banana", "cherry"]
 let scores = {"ada": 91, "grace": 99}
 let flags = {true, false}
 
@@ -481,21 +354,21 @@ for fruit in fruits {
 for name, score in scores {
     print(name, score)
 }</code></pre></div>
-        <h3>Slicing</h3>
-        <p>Lists, tuples, and text can be sliced. You can also assign to a list slice.</p>
-        <div class="code" data-lang="manex"><pre><code>let nums = [0, 1, 2, 3, 4]
+                    <h3>Slicing</h3>
+                    <p>Lists, tuples, and text can be sliced. You can also assign to a list slice.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>let nums = [0, 1, 2, 3, 4]
 print(nums[1:3])                  # [1, 2]
 print(nums[::2])                  # [0, 2, 4]
 print(nums[::-1])                 # [4, 3, 2, 1, 0]
 
 nums[1:3] = [9, 8]
 print(3 in nums, 99 not in nums)  # true true</code></pre></div>
-      </section>
+                </section>
 
-      <section class="doc-sec" id="matching">
-        <h2>Matching and errors</h2>
-        <p class="intro"><code>match</code> chooses a branch by value. <code>try</code> handles errors without stopping the program.</p>
-        <div class="code" data-lang="manex"><pre><code>match len(fruits) {
+                <section class="d-sec" id="matching">
+                    <h2>Matching and errors</h2>
+                    <p class="d-intro"><code>match</code> chooses a branch by value. <code>try</code> handles errors without stopping the program.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>match len(fruits) {
 case 0 {
     print("empty")
 }
@@ -506,20 +379,20 @@ default {
     print("some fruits")
 }
 }</code></pre></div>
-        <div class="code" data-lang="manex"><pre><code>try {
+                    <div class="d-code" data-lang="manex"><pre><code>try {
     throw ValueError("Something went wrong")
 } catch Error as err {
     print("Caught:", err.message)
 } finally {
     print("Cleanup complete")
 }</code></pre></div>
-        <p>Built-in error types include <code>Error</code>, <code>TypeError</code>, <code>NameError</code>, <code>RuntimeError</code>, and <code>ValueError</code>.</p>
-      </section>
+                    <p>Built-in error types include <code>Error</code>, <code>TypeError</code>, <code>NameError</code>, <code>RuntimeError</code>, and <code>ValueError</code>.</p>
+                </section>
 
-      <section class="doc-sec" id="classes">
-        <h2>Classes and structs</h2>
-        <p class="intro">Use a <strong>class</strong> for mutable objects with behaviour. Use a <strong>struct</strong> for named data that is checked when it is created.</p>
-        <div class="code" data-lang="manex"><pre><code>struct Point {
+                <section class="d-sec" id="classes">
+                    <h2>Classes and structs</h2>
+                    <p class="d-intro">Use a <strong>class</strong> for mutable objects with behaviour. Use a <strong>struct</strong> for named data that is checked when it is created.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>struct Point {
     x: number
     y: number
 }
@@ -538,12 +411,12 @@ class Counter {
 let p = new Point(3, 4)
 let c = new Counter(10)
 print(c.increment())</code></pre></div>
-      </section>
+                </section>
 
-      <section class="doc-sec" id="ui">
-        <h2>User interfaces</h2>
-        <p class="intro">Describe a window as nested <code>ui</code> blocks. Children appear in the order you write them, and styles are named blocks you can reuse.</p>
-        <div class="code" data-lang="manex"><pre><code>style Primary {
+                <section class="d-sec" id="ui">
+                    <h2>User interfaces</h2>
+                    <p class="d-intro">Describe a window as nested <code>ui</code> blocks. Children appear in the order you write them, and styles are named blocks you can reuse.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>style Primary {
     background = "#171717"
     color = "#ffffff"
     radius = 12
@@ -570,16 +443,16 @@ ui Window {
         }
     }
 }</code></pre></div>
-        <p>Run the file to open the interface in a native window. Closing that window stops the app. To make a standalone HTML page instead:</p>
-        <div class="code" data-lang="bash"><pre><code>manex greeter.mbx
+                    <p>Run the file to open the interface in a native window. Closing that window stops the app. To make a standalone HTML page instead:</p>
+                    <div class="d-code" data-lang="bash"><pre><code>manex greeter.mbx
 manex build greeter.mbx -o greeter.html</code></pre></div>
-        <p>Text values are escaped automatically, and CSS properties are checked against a safe list. Studio's visual designer edits the same source, so anything you draw is also readable code.</p>
-      </section>
+                    <p>Text values are escaped automatically, and CSS properties are checked against a safe list. Studio's visual designer edits the same source, so anything you draw is also readable code.</p>
+                </section>
 
-      <section class="doc-sec" id="javascript">
-        <h2>JavaScript</h2>
-        <p class="intro">JavaScript runs in a separate Node.js process with no access to your files, network, or Python objects. Only values you explicitly pass cross the boundary.</p>
-        <div class="code" data-lang="manex"><pre><code>import js_runtime
+                <section class="d-sec" id="javascript">
+                    <h2>JavaScript</h2>
+                    <p class="d-intro">JavaScript runs in a separate Node.js process with no access to your files, network, or Python objects. Only values you explicitly pass cross the boundary.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>import js_runtime
 
 js
 console.log("JavaScript is running")
@@ -589,9 +462,9 @@ api.add = function(a, b) {
 end
 
 print(await js_runtime.call("add", 2, 5))</code></pre></div>
-        <p>Assign each exported function to a property of <code>api</code>. Call it from MANEX with <code>await js_runtime.call(name, ...args)</code>. Results are JSON values such as strings, numbers, booleans, lists, and maps.</p>
-        <p>JavaScript can call back into MANEX through the explicit <code>manex.call</code> bridge:</p>
-        <div class="code" data-lang="manex"><pre><code>fn double(n) {
+                    <p>Assign each exported function to a property of <code>api</code>. Call it from MANEX with <code>await js_runtime.call(name, ...args)</code>. Results are JSON values such as strings, numbers, booleans, lists, and maps.</p>
+                    <p>JavaScript can call back into MANEX through the explicit <code>manex.call</code> bridge:</p>
+                    <div class="d-code" data-lang="manex"><pre><code>fn double(n) {
     return n * 2
 }
 
@@ -603,65 +476,65 @@ api.from_manex = async function(n) {
 end
 
 print(await js_runtime.call("from_manex", 8))</code></pre></div>
-        <p>Run it with the permission granted: <code>manex js_demo.mbx --allow javascript</code>. Node.js must be installed for JavaScript blocks to run.</p>
-        <div class="note"><strong>What the sandbox withholds</strong>Modules such as <code>require</code> and <code>process</code>, filesystem and network access, <code>fetch</code>, dynamic code generation, and npm packages are not available. Each block has a two-second time limit.</div>
-      </section>
+                    <p>Run it with the permission granted: <code>manex js_demo.mbx --allow javascript</code>. Node.js must be installed for JavaScript blocks to run.</p>
+                    <div class="d-note"><strong>What the sandbox withholds</strong>Modules such as <code>require</code> and <code>process</code>, filesystem and network access, <code>fetch</code>, dynamic code generation, and npm packages are not available. Each block has a two-second time limit.</div>
+                </section>
 
-      <section class="doc-sec" id="ai">
-        <h2>AI</h2>
-        <p class="intro">One <code>ai</code> module works with hosted services and local model servers. Keys stay in environment variables, never in source.</p>
-        <div class="code" data-lang="manex"><pre><code>import ai
+                <section class="d-sec" id="ai">
+                    <h2>AI</h2>
+                    <p class="d-intro">One <code>ai</code> module works with hosted services and local model servers. Keys stay in environment variables, never in source.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>import ai
 
 let answer = ai.ask("Explain MANEX Basic in one sentence.")
 print(answer)</code></pre></div>
-        <p>Set a provider and run with network access enabled:</p>
-        <div class="code" data-lang="powershell"><pre><code>$env:OPENAI_API_KEY = "your-key"
+                    <p>Set a provider and run with network access enabled:</p>
+                    <div class="d-code" data-lang="powershell"><pre><code>$env:OPENAI_API_KEY = "your-key"
 $env:MANEX_AI_PROVIDER = "openai"
 manex ai_demo.mbx --allow network</code></pre></div>
-        <h3>Providers</h3>
-        <div class="table"><table>
-          <thead><tr><th>Name</th><th>Use</th><th>Configuration</th></tr></thead>
-          <tbody>
-            <tr><td>openai</td><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td></tr>
-            <tr><td>openrouter</td><td>OpenRouter model catalogue</td><td><code>OPENROUTER_API_KEY</code></td></tr>
-            <tr><td>ovh</td><td>OVH AI Endpoints</td><td><code>OVH_AI_BASE_URL</code>, <code>OVH_AI_MODEL</code></td></tr>
-            <tr><td>ollama</td><td>A model on this computer</td><td>Ollama running locally, no key</td></tr>
-            <tr><td>lmstudio, jan, llamacpp, localai, vllm</td><td>Local OpenAI-compatible servers</td><td>Model name, no key by default</td></tr>
-            <tr><td>compatible</td><td>Any other OpenAI-compatible endpoint</td><td><code>MANEX_AI_BASE_URL</code></td></tr>
-          </tbody>
-        </table></div>
-        <p>List the providers available to your build with <code>manex docs ai</code>.</p>
-        <h3>Chat and helpers</h3>
-        <p>Use <code>ai.chat</code> when you need the full reply, and ready-made helpers for common tasks:</p>
-        <div class="code" data-lang="manex"><pre><code>let reply = ai.chat("Hello! My name is Ada.", "Nice to meet you, Ada.")
+                    <h3>Providers</h3>
+                    <div class="d-table"><table>
+                        <thead><tr><th>Name</th><th>Use</th><th>Configuration</th></tr></thead>
+                        <tbody>
+                            <tr><td>openai</td><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td></tr>
+                            <tr><td>openrouter</td><td>OpenRouter model catalogue</td><td><code>OPENROUTER_API_KEY</code></td></tr>
+                            <tr><td>ovh</td><td>OVH AI Endpoints</td><td><code>OVH_AI_BASE_URL</code>, <code>OVH_AI_MODEL</code></td></tr>
+                            <tr><td>ollama</td><td>A model on this computer</td><td>Ollama running locally, no key</td></tr>
+                            <tr><td>lmstudio, jan, llamacpp, localai, vllm</td><td>Local OpenAI-compatible servers</td><td>Model name, no key by default</td></tr>
+                            <tr><td>compatible</td><td>Any other OpenAI-compatible endpoint</td><td><code>MANEX_AI_BASE_URL</code></td></tr>
+                        </tbody>
+                    </table></div>
+                    <p>List the providers available to your build with <code>manex docs ai</code>.</p>
+                    <h3>Chat and helpers</h3>
+                    <p>Use <code>ai.chat</code> when you need the full reply, and ready-made helpers for common tasks:</p>
+                    <div class="d-code" data-lang="manex"><pre><code>let reply = ai.chat("Hello! My name is Ada.", "Nice to meet you, Ada.")
 print(reply.text)
 
 print(ai.explain("loops"))
 print(ai.summarize("A long passage to shorten..."))
 print(ai.translate("Good morning", "Hindi"))
 print(ai.review(code))</code></pre></div>
-        <div class="note warn"><strong>Generated code is never run</strong>AI replies are returned as text. Review anything the model writes before you use it. Real providers need the <code>network</code> permission. The offline <code>mock</code> provider is for tests only.</div>
-      </section>
+                    <div class="d-note warn"><strong>Generated code is never run</strong>AI replies are returned as text. Review anything the model writes before you use it. Real providers need the <code>network</code> permission. The offline <code>mock</code> provider is for tests only.</div>
+                </section>
 
-      <section class="doc-sec" id="python">
-        <h2>Python packages</h2>
-        <p class="intro">Install any Python package and import it. This gives you the Python ecosystem, with the trust that comes with running Python code.</p>
-        <div class="note warn"><strong>Requires a Python-based install</strong>The standalone Windows runtime cannot install arbitrary Python packages. Use a Python 3.10+ install for this feature.</div>
-        <div class="code" data-lang="bash"><pre><code>manex package install numpy
+                <section class="d-sec" id="python">
+                    <h2>Python packages</h2>
+                    <p class="d-intro">Install any Python package and import it. This gives you the Python ecosystem, with the trust that comes with running Python code.</p>
+                    <div class="d-note warn"><strong>Requires a Python-based install</strong>The standalone Windows runtime cannot install arbitrary Python packages. Use a Python 3.10+ install for this feature.</div>
+                    <div class="d-code" data-lang="bash"><pre><code>manex package install numpy
 manex package info numpy
 manex analysis.mbx --allow python_extensions</code></pre></div>
-        <div class="code" data-lang="manex"><pre><code>import numpy as np
+                    <div class="d-code" data-lang="manex"><pre><code>import numpy as np
 
 let values = np.array([1, 2, 3])
 print(values.mean())</code></pre></div>
-        <p>Use <code>python -m pydoc numpy</code> to read a package's documentation. Some Python APIs use keyword arguments or callbacks that need a small adjustment in MANEX.</p>
-        <div class="note warn"><strong>Not a sandbox</strong>Imported packages run as ordinary Python with your user's permissions. Grant <code>python_extensions</code> only to programs and packages you trust.</div>
-      </section>
+                    <p>Use <code>python -m pydoc numpy</code> to read a package's documentation. Some Python APIs use keyword arguments or callbacks that need a small adjustment in MANEX.</p>
+                    <div class="d-note warn"><strong>Not a sandbox</strong>Imported packages run as ordinary Python with your user's permissions. Grant <code>python_extensions</code> only to programs and packages you trust.</div>
+                </section>
 
-      <section class="doc-sec" id="sql">
-        <h2>SQL</h2>
-        <p class="intro">A built-in SQLite module for local data. It needs no server and no installation, because SQLite ships with Python.</p>
-        <div class="code" data-lang="manex"><pre><code>import sql
+                <section class="d-sec" id="sql">
+                    <h2>SQL</h2>
+                    <p class="d-intro">A built-in SQLite module for local data. It needs no server and no installation, because SQLite ships with Python.</p>
+                    <div class="d-code" data-lang="manex"><pre><code>import sql
 
 sql.connect("notes.db")
 sql.execute("CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, title TEXT)")
@@ -674,326 +547,335 @@ for note in notes {
 }
 
 sql.close()</code></pre></div>
-        <p>Run it with <code>manex app.mbx --allow database</code>. Always pass user input through <code>?</code> placeholders rather than joining it into the statement. Database files must live inside the project folder, and <code>":memory:"</code> gives you a temporary database.</p>
-        <div class="table"><table>
-          <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
-          <tbody>
-            <tr><td>sql.connect(path)</td><td>Open a database. Defaults to <code>":memory:"</code>.</td></tr>
-            <tr><td>sql.execute(statement, parameters)</td><td>Run a statement. Returns <code>changes</code> and <code>last_id</code>.</td></tr>
-            <tr><td>sql.query(statement, parameters)</td><td>Run a query. Returns a list of maps.</td></tr>
-            <tr><td>sql.commit() / sql.rollback()</td><td>Save or discard the current transaction.</td></tr>
-            <tr><td>sql.close()</td><td>Close the connection.</td></tr>
-          </tbody>
-        </table></div>
-      </section>
+                    <p>Run it with <code>manex app.mbx --allow database</code>. Always pass user input through <code>?</code> placeholders rather than joining it into the statement. Database files must live inside the project folder, and <code>":memory:"</code> gives you a temporary database.</p>
+                    <div class="d-table"><table>
+                        <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+                        <tbody>
+                            <tr><td>sql.connect(path)</td><td>Open a database. Defaults to <code>":memory:"</code>.</td></tr>
+                            <tr><td>sql.execute(statement, parameters)</td><td>Run a statement. Returns <code>changes</code> and <code>last_id</code>.</td></tr>
+                            <tr><td>sql.query(statement, parameters)</td><td>Run a query. Returns a list of maps.</td></tr>
+                            <tr><td>sql.commit() / sql.rollback()</td><td>Save or discard the current transaction.</td></tr>
+                            <tr><td>sql.close()</td><td>Close the connection.</td></tr>
+                        </tbody>
+                    </table></div>
+                </section>
 
-      <section class="doc-sec" id="debugger">
-        <h2>Debugger</h2>
-        <p class="intro">Pause a program at any line, inspect variables, and step through calls. The debugger runs the real interpreter, so what you see is what executes.</p>
-        <div class="code" data-lang="bash"><pre><code>manex debug hello.mbx</code></pre></div>
-        <div class="table"><table>
-          <thead><tr><th>Command</th><th>Action</th></tr></thead>
-          <tbody>
-            <tr><td>bp &lt;line&gt; [condition]</td><td>Set a breakpoint, optionally with a condition</td></tr>
-            <tr><td>bps</td><td>List breakpoints</td></tr>
-            <tr><td>run</td><td>Start, or continue after a pause</td></tr>
-            <tr><td>pause</td><td>Ask the running program to pause</td></tr>
-            <tr><td>step / next / out</td><td>Step into a call, over it, or out of the current function</td></tr>
-            <tr><td>vars / stack / history</td><td>Inspect variables, the call stack, or recent statements</td></tr>
-            <tr><td>quit</td><td>End the session</td></tr>
-          </tbody>
-        </table></div>
-        <p>In Studio, click the gutter to add a breakpoint, and shift-click to add a condition.</p>
-      </section>
+                <section class="d-sec" id="debugger">
+                    <h2>Debugger</h2>
+                    <p class="d-intro">Pause a program at any line, inspect variables, and step through calls. The debugger runs the real interpreter, so what you see is what executes.</p>
+                    <div class="d-code" data-lang="bash"><pre><code>manex debug hello.mbx</code></pre></div>
+                    <div class="d-table"><table>
+                        <thead><tr><th>Command</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td>bp &lt;line&gt; [condition]</td><td>Set a breakpoint, optionally with a condition</td></tr>
+                            <tr><td>bps</td><td>List breakpoints</td></tr>
+                            <tr><td>run</td><td>Start, or continue after a pause</td></tr>
+                            <tr><td>pause</td><td>Ask the running program to pause</td></tr>
+                            <tr><td>step / next / out</td><td>Step into a call, over it, or out of the current function</td></tr>
+                            <tr><td>vars / stack / history</td><td>Inspect variables, the call stack, or recent statements</td></tr>
+                            <tr><td>quit</td><td>End the session</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p>In Studio, click the gutter to add a breakpoint, and shift-click to add a condition.</p>
+                </section>
 
-      <section class="doc-sec" id="studio">
-        <h2>Studio</h2>
-        <p class="intro">MANEX Studio is a desktop IDE with a code editor, a visual interface designer, a debugger, and live previews. Both views edit the same source.</p>
-        <div class="note warn"><strong>Separate application</strong>Studio is not included in the Windows MANEX Basic installer. The steps below run it from a source checkout with a Python-based install.</div>
-        <div class="code" data-lang="bash"><pre><code>python -m pip install -e ".[desktop]"
+                <section class="d-sec" id="studio">
+                    <h2>Studio</h2>
+                    <p class="d-intro">MANEX Studio is a desktop IDE with a code editor, a visual interface designer, a debugger, and live previews. Both views edit the same source.</p>
+                    <div class="d-note warn"><strong>Separate application</strong>Studio is not included in the Windows MANEX Basic installer. The steps below run it from a source checkout with a Python-based install.</div>
+                    <div class="d-code" data-lang="bash"><pre><code>python -m pip install -e ".[desktop]"
 cd studio
 npm install
 npm run build
 cd ..
 manex studio</code></pre></div>
-        <p>This opens Studio in a native window. For browser-based development, run <code>manex serve</code> from the source checkout and open <code>http://127.0.0.1:8787</code>.</p>
-        <div class="rules">
-          <div class="rule"><h4>Code editor</h4><p>Highlighting, completions, snippets, hover help, and live diagnostics.</p></div>
-          <div class="rule"><h4>Interface designer</h4><p>Drag components onto the tree and edit them in the inspector.</p></div>
-          <div class="rule"><h4>Live preview</h4><p>See a sandboxed preview at desktop, tablet, and mobile widths.</p></div>
-          <div class="rule"><h4>Project terminal</h4><p>Run <code>manex</code> commands inside the project folder.</p></div>
+                    <p>This opens Studio in a native window. For browser-based development, run <code>manex serve</code> from the source checkout and open <code>http://127.0.0.1:8787</code>.</p>
+                    <div class="d-rules">
+                        <div class="d-rule"><h4>Code editor</h4><p>Highlighting, completions, snippets, hover help, and live diagnostics.</p></div>
+                        <div class="d-rule"><h4>Interface designer</h4><p>Drag components onto the tree and edit them in the inspector.</p></div>
+                        <div class="d-rule"><h4>Live preview</h4><p>See a sandboxed preview at desktop, tablet, and mobile widths.</p></div>
+                        <div class="d-rule"><h4>Project terminal</h4><p>Run <code>manex</code> commands inside the project folder.</p></div>
+                    </div>
+                </section>
+
+                <section class="d-sec" id="cli">
+                    <h2>Command line</h2>
+                    <p class="d-intro">Use <code>manex</code> when it is on your PATH, or <code>python -m manex</code> from a Python-based install.</p>
+                    <div class="d-table"><table>
+                        <thead><tr><th>Command</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td>manex &lt;file.mbx&gt;</td><td>Run a program. Opens its interface in a native window if it has one.</td></tr>
+                            <tr><td>manex check &lt;file&gt;</td><td>Analyse without running.</td></tr>
+                            <tr><td>manex build &lt;file&gt; -o &lt;out.html&gt;</td><td>Create a standalone HTML page from the interface.</td></tr>
+                            <tr><td>manex debug &lt;file&gt;</td><td>Start the terminal debugger.</td></tr>
+                            <tr><td>manex repl</td><td>Interactive MANEX prompt.</td></tr>
+                            <tr><td>manex init &lt;file&gt;</td><td>Create a starter program.</td></tr>
+                            <tr><td>manex terminal</td><td>Open the MANEX-only terminal.</td></tr>
+                            <tr><td>manex studio</td><td>Open Studio as a desktop window (source installs).</td></tr>
+                            <tr><td>manex serve</td><td>Start the Studio server on loopback (source installs).</td></tr>
+                            <tr><td>manex package install | remove | list | info</td><td>Manage Python packages (Python-based installs).</td></tr>
+                            <tr><td>manex associate / unassociate</td><td>Turn double-click opening of <code>.mbx</code> files on or off (Windows).</td></tr>
+                            <tr><td>manex docs &lt;topic&gt;</td><td>Show built-in documentation, for example <code>manex docs ai</code>.</td></tr>
+                            <tr><td>manex --version</td><td>Show the installed version.</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p>Grant or deny capabilities for one run with <code>--allow</code> and <code>--deny</code>, for example <code>--allow network</code>.</p>
+                </section>
+
+                <section class="d-sec" id="permissions">
+                    <h2>Permissions</h2>
+                    <p class="d-intro">Programs can only use what you grant. Each run starts from these defaults, and nothing is remembered between runs.</p>
+                    <div class="d-table"><table>
+                        <thead><tr><th>Permission</th><th>Default</th><th>Controls</th></tr></thead>
+                        <tbody>
+                            <tr><td>files</td><td>Allowed</td><td>Reading and writing files, inside the project folder only</td></tr>
+                            <tr><td>javascript</td><td>Allowed</td><td>JavaScript blocks and <code>js_runtime</code></td></tr>
+                            <tr><td>ai</td><td>Allowed</td><td>The <code>ai</code> module</td></tr>
+                            <tr><td>network</td><td>Denied</td><td>HTTP calls and real AI providers</td></tr>
+                            <tr><td>database</td><td>Denied</td><td>The <code>sql</code> module</td></tr>
+                            <tr><td>python_extensions</td><td>Off</td><td>Importing installed Python packages</td></tr>
+                        </tbody>
+                    </table></div>
+                </section>
+
+                <section class="d-sec" id="security">
+                    <h2>Security</h2>
+                    <p class="d-intro">MANEX is designed for learning, classrooms, and local development. It favours predictable, inspectable behaviour.</p>
+                    <ul>
+                        <li>Source is run by MANEX's own interpreter. It is never passed to Python's <code>exec</code> or <code>eval</code>.</li>
+                        <li>File access is confined to the project folder. Paths that escape it are refused.</li>
+                        <li>Interface output is escaped, and CSS values and links are checked against safe lists.</li>
+                        <li>JavaScript has no ambient access to your machine and must call out explicitly.</li>
+                        <li>The Studio server, in source installs, listens on <code>127.0.0.1</code> only. Do not expose it to the internet.</li>
+                        <li>Keep API keys in environment variables. Never paste them into <code>.mbx</code> files.</li>
+                    </ul>
+                    <div class="d-note warn"><strong>Limits</strong>MANEX is a local language runtime, not a hardened multi-user sandbox. Python packages you import run with full Python access, so run only code you trust. Use <code>manex check</code> before running unfamiliar code.</div>
+                </section>
+
+                <section class="d-sec" id="faq">
+                    <h2>FAQ</h2>
+                    <div class="d-faq">
+                        <details>
+                            <summary>Do I need Python to use MANEX Basic?</summary>
+                            <div><p>Not with the Windows installer. Source and other Python-based installs need Python 3.10 or later. The core language needs no third-party packages.</p></div>
+                        </details>
+                        <details>
+                            <summary>Can I mix brace, <code>end</code>, and indented blocks?</summary>
+                            <div><p>Yes. All three styles can appear in the same file.</p></div>
+                        </details>
+                        <details>
+                            <summary>Is <code>//</code> a comment?</summary>
+                            <div><p>No. <code>//</code> is floor division. Use <code>#</code> for comments.</p></div>
+                        </details>
+                        <details>
+                            <summary>How do I open <code>.mbx</code> files by double-clicking?</summary>
+                            <div><p>The Windows installer sets this up. For a Python-based install on Windows, run <code>python -m manex associate</code> once. Double-clicked programs wait for Enter before the console closes.</p></div>
+                        </details>
+                        <details>
+                            <summary>Why does closing a UI window stop my app?</summary>
+                            <div><p>A program with a <code>ui</code> block runs inside its native window. Closing the window ends the program.</p></div>
+                        </details>
+                        <details>
+                            <summary>Why does <code>build</code> fail when my program uses <code>input()</code>?</summary>
+                            <div><p>Building a page cannot wait for terminal input. Keep input in programs you run with <code>manex app.mbx</code>.</p></div>
+                        </details>
+                        <details>
+                            <summary>Can JavaScript use npm packages or <code>fetch</code>?</summary>
+                            <div><p>No. The sandbox provides only safe built-in objects. See the JavaScript section above.</p></div>
+                        </details>
+                        <details>
+                            <summary>Do I need an API key for AI?</summary>
+                            <div><p>Only for hosted providers. Ollama and most local servers run without one. Keys belong in environment variables, never in source.</p></div>
+                        </details>
+                        <details>
+                            <summary>Can I install Python packages with the Windows installer?</summary>
+                            <div><p>No. The standalone runtime cannot install arbitrary Python packages. Use a Python 3.10+ install for that.</p></div>
+                        </details>
+                        <details>
+                            <summary>Does Studio store API keys?</summary>
+                            <div><p>No. Provider keys entered in Studio stay in memory for the session and are never written to project files or browser storage.</p></div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="d-sec" id="troubleshooting">
+                    <h2>Troubleshooting</h2>
+                    <div class="d-table"><table>
+                        <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+                        <tbody>
+                            <tr><td>Permission needed: …</td><td>Add the matching <code>--allow</code> flag, or tick it in Studio's Packages &amp; AI panel.</td></tr>
+                            <tr><td>No input was provided for this run</td><td>Type a value when the program asks for input, or run it from a terminal.</td></tr>
+                            <tr><td>This program has no ui blocks to build</td><td>Add a <code>ui Window</code> block before building or previewing.</td></tr>
+                            <tr><td>Execution stopped after N steps</td><td>Check loop conditions for an infinite loop.</td></tr>
+                            <tr><td>The UI window does not open</td><td>Install the Microsoft Edge WebView2 Runtime, then try again.</td></tr>
+                            <tr><td>python is not found</td><td>Only needed for Python-based installs. On Windows, try <code>py -m manex</code>.</td></tr>
+                            <tr><td>JavaScript errors mention Node.js</td><td>Install Node.js, or remove the JavaScript blocks.</td></tr>
+                            <tr><td>The UI preview is blank</td><td>Run <code>manex check</code> or <code>manex build</code> to see the underlying error.</td></tr>
+                        </tbody>
+                    </table></div>
+                </section>
+
+            </article>
         </div>
-      </section>
+    </main>
 
-      <section class="doc-sec" id="cli">
-        <h2>Command line</h2>
-        <p class="intro">Use <code>manex</code> when it is on your PATH, or <code>python -m manex</code> from a Python-based install.</p>
-        <div class="table"><table>
-          <thead><tr><th>Command</th><th>Action</th></tr></thead>
-          <tbody>
-            <tr><td>manex &lt;file.mbx&gt;</td><td>Run a program. Opens its interface in a native window if it has one.</td></tr>
-            <tr><td>manex check &lt;file&gt;</td><td>Analyse without running.</td></tr>
-            <tr><td>manex build &lt;file&gt; -o &lt;out.html&gt;</td><td>Create a standalone HTML page from the interface.</td></tr>
-            <tr><td>manex debug &lt;file&gt;</td><td>Start the terminal debugger.</td></tr>
-            <tr><td>manex repl</td><td>Interactive MANEX prompt.</td></tr>
-            <tr><td>manex init &lt;file&gt;</td><td>Create a starter program.</td></tr>
-            <tr><td>manex terminal</td><td>Open the MANEX-only terminal.</td></tr>
-            <tr><td>manex studio</td><td>Open Studio as a desktop window (source installs).</td></tr>
-            <tr><td>manex serve</td><td>Start the Studio server on loopback (source installs).</td></tr>
-            <tr><td>manex package install | remove | list | info</td><td>Manage Python packages (Python-based installs).</td></tr>
-            <tr><td>manex associate / unassociate</td><td>Turn double-click opening of <code>.mbx</code> files on or off (Windows).</td></tr>
-            <tr><td>manex docs &lt;topic&gt;</td><td>Show built-in documentation, for example <code>manex docs ai</code>.</td></tr>
-            <tr><td>manex --version</td><td>Show the installed version.</td></tr>
-          </tbody>
-        </table></div>
-        <p>Grant or deny capabilities for one run with <code>--allow</code> and <code>--deny</code>, for example <code>--allow network</code>.</p>
-      </section>
-
-      <section class="doc-sec" id="permissions">
-        <h2>Permissions</h2>
-        <p class="intro">Programs can only use what you grant. Each run starts from these defaults, and nothing is remembered between runs.</p>
-        <div class="table"><table>
-          <thead><tr><th>Permission</th><th>Default</th><th>Controls</th></tr></thead>
-          <tbody>
-            <tr><td>files</td><td>Allowed</td><td>Reading and writing files, inside the project folder only</td></tr>
-            <tr><td>javascript</td><td>Allowed</td><td>JavaScript blocks and <code>js_runtime</code></td></tr>
-            <tr><td>ai</td><td>Allowed</td><td>The <code>ai</code> module</td></tr>
-            <tr><td>network</td><td>Denied</td><td>HTTP calls and real AI providers</td></tr>
-            <tr><td>database</td><td>Denied</td><td>The <code>sql</code> module</td></tr>
-            <tr><td>python_extensions</td><td>Off</td><td>Importing installed Python packages</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-
-      <section class="doc-sec" id="security">
-        <h2>Security</h2>
-        <p class="intro">MANEX is designed for learning, classrooms, and local development. It favours predictable, inspectable behaviour.</p>
-        <ul>
-          <li>Source is run by MANEX's own interpreter. It is never passed to Python's <code>exec</code> or <code>eval</code>.</li>
-          <li>File access is confined to the project folder. Paths that escape it are refused.</li>
-          <li>Interface output is escaped, and CSS values and links are checked against safe lists.</li>
-          <li>JavaScript has no ambient access to your machine and must call out explicitly.</li>
-          <li>The Studio server, in source installs, listens on <code>127.0.0.1</code> only. Do not expose it to the internet.</li>
-          <li>Keep API keys in environment variables. Never paste them into <code>.mbx</code> files.</li>
-        </ul>
-        <div class="note warn"><strong>Limits</strong>MANEX is a local language runtime, not a hardened multi-user sandbox. Python packages you import run with full Python access, so run only code you trust. Use <code>manex check</code> before running unfamiliar code.</div>
-      </section>
-
-      <section class="doc-sec" id="faq">
-        <h2>FAQ</h2>
-        <div class="faq">
-          <details>
-            <summary>Do I need Python to use MANEX Basic?</summary>
-            <div><p>Not with the Windows installer. Source and other Python-based installs need Python 3.10 or later. The core language needs no third-party packages.</p></div>
-          </details>
-          <details>
-            <summary>Can I mix brace, <code>end</code>, and indented blocks?</summary>
-            <div><p>Yes. All three styles can appear in the same file.</p></div>
-          </details>
-          <details>
-            <summary>Is <code>//</code> a comment?</summary>
-            <div><p>No. <code>//</code> is floor division. Use <code>#</code> for comments.</p></div>
-          </details>
-          <details>
-            <summary>How do I open <code>.mbx</code> files by double-clicking?</summary>
-            <div><p>The Windows installer sets this up. For a Python-based install on Windows, run <code>python -m manex associate</code> once. Double-clicked programs wait for Enter before the console closes.</p></div>
-          </details>
-          <details>
-            <summary>Why does closing a UI window stop my app?</summary>
-            <div><p>A program with a <code>ui</code> block runs inside its native window. Closing the window ends the program.</p></div>
-          </details>
-          <details>
-            <summary>Why does <code>build</code> fail when my program uses <code>input()</code>?</summary>
-            <div><p>Building a page cannot wait for terminal input. Keep input in programs you run with <code>manex app.mbx</code>.</p></div>
-          </details>
-          <details>
-            <summary>Can JavaScript use npm packages or <code>fetch</code>?</summary>
-            <div><p>No. The sandbox provides only safe built-in objects. See the JavaScript section above.</p></div>
-          </details>
-          <details>
-            <summary>Do I need an API key for AI?</summary>
-            <div><p>Only for hosted providers. Ollama and most local servers run without one. Keys belong in environment variables, never in source.</p></div>
-          </details>
-          <details>
-            <summary>Can I install Python packages with the Windows installer?</summary>
-            <div><p>No. The standalone runtime cannot install arbitrary Python packages. Use a Python 3.10+ install for that.</p></div>
-          </details>
-          <details>
-            <summary>Does Studio store API keys?</summary>
-            <div><p>No. Provider keys entered in Studio stay in memory for the session and are never written to project files or browser storage.</p></div>
-          </details>
+    <footer>
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="hero-brand"><img src="logo.png" alt="" style="width:26px;height:26px;" /><span>MANEX Labs</span></div>
+                    <p>Practical desktop tools and developer apps for Windows.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="../products.html">All products</a></li>
+                        <li><a href="manex-basic.html">MANEX Basic</a></li>
+                        <li><a href="https://apps.microsoft.com/detail/9ncp4wxvtqsq" target="_blank" rel="noopener">Surfer X</a></li>
+                        <li><a href="https://apps.microsoft.com/detail/9n2dh5jwst6z" target="_blank" rel="noopener">Surfer 6</a></li>
+                        <li><a href="https://apps.microsoft.com/detail/9p7qc5qmm44f" target="_blank" rel="noopener">ContextOS</a></li>
+                        <li><a href="https://apps.microsoft.com/detail/9n4m2wml2n27" target="_blank" rel="noopener">DevDen</a></li>
+                        <li><a href="https://volt-manex.vercel.app" target="_blank" rel="noopener">Volt AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="../releases.html">Releases</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../community.html">Community</a></li>
+                        <li><a href="mailto:akshaj.k32411@outlook.com">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../privacy.html">Privacy</a></li>
+                        <li><a href="../terms.html">Terms</a></li>
+                        <li><a href="https://discord.gg/GRSvEkccnQ" target="_blank" rel="noopener">Discord</a></li>
+                        <li><a href="https://github.com/MANEX-Inc" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://apps.microsoft.com/search/publisher?name=MANEX-Inc." target="_blank" rel="noopener">Microsoft Store</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 MANEX Labs All rights reserved.</p>
+                <p>Found an issue or bug on this website? Email <a href="mailto:akshaj.k32411@outlook.com">akshaj.k32411@outlook.com</a>.</p>
+            </div>
         </div>
-      </section>
+    </footer>
 
-      <section class="doc-sec" id="troubleshooting">
-        <h2>Troubleshooting</h2>
-        <div class="table"><table>
-          <thead><tr><th>Message</th><th>What to do</th></tr></thead>
-          <tbody>
-            <tr><td>Permission needed: …</td><td>Add the matching <code>--allow</code> flag, or tick it in Studio's Packages &amp; AI panel.</td></tr>
-            <tr><td>No input was provided for this run</td><td>Type a value when the program asks for input, or run it from a terminal.</td></tr>
-            <tr><td>This program has no ui blocks to build</td><td>Add a <code>ui Window</code> block before building or previewing.</td></tr>
-            <tr><td>Execution stopped after N steps</td><td>Check loop conditions for an infinite loop.</td></tr>
-            <tr><td>The UI window does not open</td><td>Install the Microsoft Edge WebView2 Runtime, then try again.</td></tr>
-            <tr><td>python is not found</td><td>Only needed for Python-based installs. On Windows, try <code>py -m manex</code>.</td></tr>
-            <tr><td>JavaScript errors mention Node.js</td><td>Install Node.js, or remove the JavaScript blocks.</td></tr>
-            <tr><td>The UI preview is blank</td><td>Run <code>manex check</code> or <code>manex build</code> to see the underlying error.</td></tr>
-          </tbody>
-        </table></div>
-      </section>
+    <script src="site.js?v=10" defer></script>
+    <script>
+    (function () {
+        document.documentElement.classList.add('js');
 
-    </article>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="footer-in">
-    <div class="footer-brand">
-      <a class="brand" href="../index.html"><img src="logo.png" alt="" aria-hidden="true" style="width:26px;height:26px;object-fit:contain"><span>MANEX Labs</span></a>
-      <p>Practical desktop tools, developer apps, and an AI assistant for Windows.</p>
-    </div>
-    <div>
-      <h4>Products</h4>
-      <ul>
-        <li><a href="../products.html">All products</a></li>
-        <li><a href="../cation.html">Cation</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <ul>
-        <li><a href="../releases.html">Releases</a></li>
-        <li><a href="../about.html">About</a></li>
-        <li><a href="../community.html">Community</a></li>
-        <li><a href="mailto:akshaj.k32411@outlook.com">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Resources</h4>
-      <ul>
-        <li><a href="manex-basic.html">MANEX Basic docs</a></li>
-        <li><a href="../download.html">Download</a></li>
-        <li><a href="../privacy.html">Privacy</a></li>
-        <li><a href="../terms.html">Terms</a></li>
-        <li><a href="https://discord.gg/GRSvEkccnQ" target="_blank" rel="noopener">Discord</a></li>
-        <li><a href="https://github.com/MANEX-Inc" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 MANEX Labs. All rights reserved.</span>
-    <span>Found an issue on this page? <a href="mailto:akshaj.k32411@outlook.com">akshaj.k32411@outlook.com</a></span>
-  </div>
-</footer>
-
-<script>
-(function () {
-  /* ----- Syntax highlighting for MANEX blocks (single pass, escaped first) ----- */
-  var KW = /\b(let|const|fn|if|else|while|for|in|return|class|struct|new|import|from|try|catch|finally|throw|match|case|default|ui|style|js|css|end|await|as|true|false|null)\b/;
-  var RE = new RegExp('(#[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*")|\\b(\\d+(?:\\.\\d+)?)\\b|' + KW.source, 'g');
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function highlight(src) {
-    return esc(src).replace(RE, function (m, c, s, n, k) {
-      if (c) return '<span class="t-c">' + c + '</span>';
-      if (s) return '<span class="t-s">' + s + '</span>';
-      if (n) return '<span class="t-n">' + n + '</span>';
-      return '<span class="t-k">' + k + '</span>';
-    });
-  }
-  var LABELS = { manex: 'MANEX Basic', bash: 'Terminal', powershell: 'PowerShell', text: 'Output' };
-
-  document.querySelectorAll('.code').forEach(function (block) {
-    var lang = block.getAttribute('data-lang') || 'text';
-    var code = block.querySelector('code');
-    var raw = code.textContent;
-    if (lang === 'manex') code.innerHTML = highlight(raw);
-    if (block.closest('.window-body')) return;
-
-    var bar = document.createElement('div');
-    bar.className = 'code-bar';
-    bar.innerHTML = '<span class="lang">' + (LABELS[lang] || lang) + '</span>';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'copy';
-    btn.textContent = 'Copy';
-    btn.addEventListener('click', function () {
-      var done = function () {
-        btn.textContent = 'Copied';
-        btn.classList.add('done');
-        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(raw).then(done, function () {});
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = raw; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-    });
-    bar.appendChild(btn);
-    block.insertBefore(bar, block.firstChild);
-  });
-
-  /* ----- Reveal sections as they arrive ----- */
-  var secs = document.querySelectorAll('.doc-sec');
-  if ('IntersectionObserver' in window) {
-    var reveal = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
-      });
-    }, { threshold: 0.08 });
-    secs.forEach(function (s) { reveal.observe(s); });
-  } else {
-    secs.forEach(function (s) { s.classList.add('in'); });
-  }
-
-  /* ----- Scroll spy for the sidebar ----- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.side a'));
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('active'); });
-        var link = byId[e.target.id];
-        if (link) {
-          link.classList.add('active');
-          var side = document.querySelector('.side-inner');
-          if (window.innerWidth <= 860 && side) {
-            var left = link.offsetLeft - side.clientWidth / 2 + link.clientWidth / 2;
-            side.scrollTo({ left: left, behavior: 'smooth' });
-          }
+        /* Syntax highlighting for MANEX blocks (escaped first, single pass) */
+        var KW = /\b(let|const|fn|if|else|while|for|in|return|class|struct|new|import|from|try|catch|finally|throw|match|case|default|ui|style|js|css|end|await|as|true|false|null)\b/;
+        var RE = new RegExp('(#[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*")|\\b(\\d+(?:\\.\\d+)?)\\b|' + KW.source, 'g');
+        function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function highlight(src) {
+            return esc(src).replace(RE, function (m, c, s, n, k) {
+                if (c) return '<span class="t-c">' + c + '</span>';
+                if (s) return '<span class="t-s">' + s + '</span>';
+                if (n) return '<span class="t-n">' + n + '</span>';
+                return '<span class="t-k">' + k + '</span>';
+            });
         }
-      });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    secs.forEach(function (s) { spy.observe(s); });
-  }
+        var LABELS = { manex: 'MANEX Basic', bash: 'Terminal', powershell: 'PowerShell', text: 'Output' };
 
-  /* ----- Filter (press / to focus, Escape to clear) ----- */
-  var search = document.getElementById('search');
-  var index = Array.prototype.map.call(secs, function (s) {
-    return { el: s, text: s.textContent.toLowerCase(), link: byId[s.id] };
-  });
-  search.addEventListener('input', function () {
-    var q = search.value.trim().toLowerCase();
-    index.forEach(function (item) {
-      var show = !q || item.text.indexOf(q) !== -1;
-      item.el.hidden = !show;
-      if (item.link) item.link.hidden = !show;
-    });
-  });
-  document.addEventListener('keydown', function (e) {
-    var tag = document.activeElement.tagName;
-    if (e.key === '/' && document.activeElement !== search && !/input|textarea/i.test(tag)) {
-      e.preventDefault(); search.focus();
-    }
-    if (e.key === 'Escape' && document.activeElement === search) {
-      search.value = ''; search.dispatchEvent(new Event('input')); search.blur();
-    }
-  });
-})();
-</script>
+        document.querySelectorAll('.d-code').forEach(function (block) {
+            var lang = block.getAttribute('data-lang') || 'text';
+            var code = block.querySelector('code');
+            var raw = code.textContent;
+            if (lang === 'manex') code.innerHTML = highlight(raw);
+            if (block.closest('.d-win-body')) return;
+
+            var bar = document.createElement('div');
+            bar.className = 'd-code-bar';
+            bar.innerHTML = '<span class="d-lang">' + (LABELS[lang] || lang) + '</span>';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'd-copy';
+            btn.textContent = 'Copy';
+            btn.addEventListener('click', function () {
+                var done = function () {
+                    btn.textContent = 'Copied';
+                    btn.classList.add('done');
+                    setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(raw).then(done, function () {});
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = raw; document.body.appendChild(ta); ta.select();
+                    try { document.execCommand('copy'); done(); } catch (e) {}
+                    document.body.removeChild(ta);
+                }
+            });
+            bar.appendChild(btn);
+            block.insertBefore(bar, block.firstChild);
+        });
+
+        /* Reveal sections */
+        var secs = document.querySelectorAll('.d-sec');
+        if ('IntersectionObserver' in window) {
+            var reveal = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+                });
+            }, { threshold: 0.08 });
+            secs.forEach(function (s) { reveal.observe(s); });
+        } else {
+            secs.forEach(function (s) { s.classList.add('in'); });
+        }
+
+        /* Sidebar scroll spy */
+        var links = Array.prototype.slice.call(document.querySelectorAll('.d-side a'));
+        var byId = {};
+        links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+        if ('IntersectionObserver' in window) {
+            var spy = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    links.forEach(function (a) { a.classList.remove('active'); });
+                    var link = byId[e.target.id];
+                    if (link) {
+                        link.classList.add('active');
+                        var side = document.querySelector('.d-side-inner');
+                        if (window.innerWidth <= 860 && side) {
+                            side.scrollTo({ left: link.offsetLeft - side.clientWidth / 2 + link.clientWidth / 2, behavior: 'smooth' });
+                        }
+                    }
+                });
+            }, { rootMargin: '-35% 0px -60% 0px' });
+            secs.forEach(function (s) { spy.observe(s); });
+        }
+
+        /* Filter: press / to focus, Escape to clear */
+        var search = document.getElementById('search');
+        var index = Array.prototype.map.call(secs, function (s) {
+            return { el: s, text: s.textContent.toLowerCase(), link: byId[s.id] };
+        });
+        search.addEventListener('input', function () {
+            var q = search.value.trim().toLowerCase();
+            index.forEach(function (item) {
+                var show = !q || item.text.indexOf(q) !== -1;
+                item.el.hidden = !show;
+                if (item.link) item.link.hidden = !show;
+            });
+        });
+        document.addEventListener('keydown', function (e) {
+            var tag = document.activeElement.tagName;
+            if (e.key === '/' && document.activeElement !== search && !/input|textarea/i.test(tag)) {
+                e.preventDefault(); search.focus();
+            }
+            if (e.key === 'Escape' && document.activeElement === search) {
+                search.value = ''; search.dispatchEvent(new Event('input')); search.blur();
+            }
+        });
+    })();
+    </script>
 </body>
 </html>
