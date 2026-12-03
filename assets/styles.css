@@ -1474,3 +1474,37 @@ footer{background-color:rgba(16,17,23,.55)!important;backdrop-filter:blur(40px) 
   transition:left .45s cubic-bezier(.34,1.4,.4,1),top .45s cubic-bezier(.34,1.4,.4,1),width .4s cubic-bezier(.34,1.4,.4,1),height .4s cubic-bezier(.34,1.4,.4,1),opacity .25s}
 .nav-drop.on{opacity:1}
 @media(max-width:860px){.nav-drop{display:none!important}}
+
+/* ---------- MANEX Basic docs page (scoped: add class "docs" to <body>) ---------- */
+body.docs .docs-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:72px;max-width:1080px;margin:0 auto;padding:72px 24px 140px}
+body.docs .docs-side{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:none}
+body.docs .docs-side::-webkit-scrollbar{display:none}
+body.docs .docs-group{margin-bottom:22px}
+body.docs .docs-label{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px 12px}
+body.docs .docs-side a{display:block;padding:7px 12px;border-radius:9px;color:var(--text-2);font-size:14.5px;text-decoration:none;transition:background .2s,color .2s}
+body.docs .docs-side a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+body.docs .docs-side a.active{color:var(--text);background:rgba(255,255,255,.09)}
+body.docs .docs-doc{min-width:0;max-width:720px}
+body.docs .docs-sec{padding-bottom:88px;margin-bottom:88px;border-bottom:1px solid var(--line)}
+body.docs .docs-sec:last-child{border-bottom:0}
+body.docs .docs-sec h2{font-size:clamp(32px,4vw,42px);margin-bottom:18px}
+body.docs .docs-sec h3{font-size:22px;margin:52px 0 12px}
+body.docs .docs-intro{font-size:19px;line-height:1.55;color:var(--text-2);margin-bottom:28px}
+body.docs .docs-code{margin:22px 0 30px;border-radius:16px;overflow:hidden;background:#080809;border:1px solid var(--line)}
+body.docs .docs-code pre{margin:0;padding:18px 20px;overflow-x:auto;font:14px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#d7d7de}
+body.docs .docs-code .t-k{color:#ff8a90}
+body.docs .docs-code .t-s{color:#a6dca9}
+body.docs .docs-code .t-n{color:#f5c77a}
+body.docs .docs-code .t-c{color:#6b6b74;font-style:italic}
+body.docs .docs-note{margin:26px 0;padding:16px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--text-2)}
+body.docs .docs-note strong{display:block;color:var(--text);margin-bottom:2px}
+body.docs .docs-table{margin:22px 0 32px;border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+body.docs .docs-table table{width:100%;border-collapse:collapse;font-size:15px}
+body.docs .docs-table th,body.docs .docs-table td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+body.docs .docs-table th{font-size:12.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em}
+body.docs .docs-table td{color:var(--text-2)}
+body.docs .docs-table tr:last-child td{border-bottom:0}
+@media(max-width:860px){
+  body.docs .docs-layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+  body.docs .docs-side{position:static;max-height:none;overflow:visible}
+}
