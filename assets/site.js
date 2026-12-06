@@ -215,7 +215,7 @@
   var keplerFallback = kepler.querySelector('.kepler-fallback');
   var keplerClose = kepler.querySelector('.kepler-close');
   var keplerHost = window.location.hostname;
-  var keplerProductionHost = window.location.protocol === 'https:' && (keplerHost === 'manextech.s.gy' || keplerHost === 'manex.s.gy');
+  var keplerProductionHost = window.location.protocol === 'https:' && (keplerHost === 'manex-inc.is-a.dev' || keplerHost === 'manextech.s.gy' || keplerHost === 'manex.s.gy');
   var keplerLocalHost = window.location.protocol === 'http:' && (keplerHost === 'localhost' || keplerHost === '127.0.0.1');
   var keplerFilePreview = window.location.protocol === 'file:';
   var keplerCanEmbed = keplerProductionHost || keplerLocalHost || keplerFilePreview;
