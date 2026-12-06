@@ -7,7 +7,7 @@
     <meta name="msvalidate.01" content="A043E2304D9712075BA56ECF57D7EE7D" />
     <title>Cation API | MANEX Labs</title>
     <meta name="description" content="Get a free Cation API key from MANEX Labs. Sign in with a passkey or GitHub, then call Cation from your own bot or server." />
-    <meta name="theme-color" content="#08090C" />
+    <meta name="theme-color" content="#070305" />
     <meta property="og:title" content="Cation API | MANEX Labs" />
     <meta property="og:description" content="Get a free Cation API key from MANEX Labs. Sign in with a passkey or GitHub, then call Cation from your own bot or server." />
     <meta property="og:type" content="website" />
@@ -16,10 +16,10 @@
     <link rel="canonical" href="https://manextech.s.gy/cation.html" />
     <link rel="icon" href="assets/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/styles.css?v=15" />
+    <link rel="stylesheet" href="assets/styles.css?v=31" />
+    <link rel="stylesheet" href="assets/bg.css?v=3" />
+    <link rel="stylesheet" href="assets/red.css?v=4" />
+    <link rel="stylesheet" href="assets/site-polish.css?v=7" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +91,7 @@
 
         <section id="key-box" class="section alt" hidden>
             <div class="wrap">
-                <span class="eyebrow">Save this now</span>
+                
                 <h2 class="page-title">Your free API key</h2>
                 <p class="page-lead">Copy it now. For security, it won't be shown again.</p>
                 <code id="key-value" class="key-value"></code>
@@ -104,7 +104,7 @@
 
         <section class="section">
             <div class="wrap">
-                <span class="eyebrow">How it works</span>
+                
                 <h2 class="page-title">Three steps</h2>
                 <div class="steps">
                     <div class="step">
@@ -128,7 +128,7 @@
 
           <section class="section">
     <div class="wrap">
-      <span class="eyebrow">For bot builders</span>
+      
       <h2 class="page-title">Add Cation to your bot</h2>
       <p class="page-lead">Cation is a plain HTTP API, so any bot that can send a web request can use it. Your bot's code sends the user's message to Cation and posts the reply back.</p>
 
@@ -194,13 +194,13 @@ async function askCation(messages) {
   return data.choices[0].message.content;
 }
 
-// Example: reply when someone mentions your bot in Discord
+
 client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
   if (msg.author.bot || !msg.mentions.has(client.user)) return;
   const text = msg.content.replace(/&lt;@!?\d+&gt;/g, &quot;&quot;).trim();
   try {
     const reply = await askCation([{ role: &quot;user&quot;, content: text }]);
-    await msg.reply(reply.slice(0, 2000)); // Discord messages are limited to 2000 characters
+    await msg.reply(reply.slice(0, 2000));
   } catch (err) {
     await msg.reply(&quot;Cation is unavailable right now. Please try again later.&quot;);
   }
@@ -211,7 +211,7 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
 
   <section class="section alt">
     <div class="wrap">
-      <span class="eyebrow">Good to know</span>
+      
       <h2 class="page-title">Bot notes</h2>
       <div class="faq">
         <details>
@@ -244,7 +244,7 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
 
 <section class="section alt">
             <div class="wrap">
-                <span class="eyebrow">FAQ</span>
+                
                 <h2 class="page-title">Questions</h2>
                 <div class="faq">
                     <details>
@@ -275,7 +275,8 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
             </div>
         </section>
 
-    </main>
+    <section class="next-page" aria-label="Next page"><div class="wrap"><a class="next-link" href="manex-basic.html"><span>MANEX Basic</span><span class="next-arrow" aria-hidden="true">&rarr;</span></a></div></section>
+</main>
 
 <footer>
     <div class="wrap">
@@ -288,13 +289,15 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
                 <h4>Products</h4>
                 <ul>
                     <li><a href="products.html">All products</a></li>
+                    <li><a href="https://apps.microsoft.com/detail/9pdd0lx17h3f?hl=en-US&gl=US" target="_blank" rel="noopener">Surfer Pro</a></li>
                     <li><a href="https://apps.microsoft.com/detail/9ncp4wxvtqsq" target="_blank" rel="noopener">Surfer X</a></li>
                     <li><a href="https://apps.microsoft.com/detail/9n2dh5jwst6z" target="_blank" rel="noopener">Surfer 6</a></li>
                     <li><a href="https://apps.microsoft.com/detail/9p7qc5qmm44f" target="_blank" rel="noopener">ContextOS</a></li>
+                    <li><a href="https://apps.microsoft.com/detail/9nd8sfb2zktl?hl=en-US&gl=US" target="_blank" rel="noopener">Quillo Pro</a></li>
                     <li><a href="https://apps.microsoft.com/detail/9n4m2wml2n27" target="_blank" rel="noopener">DevDen</a></li>
                     <li><a href="manex-basic.html">MANEX Basic</a></li>
                     <li><a href="cation.html">Cation API</a></li>
-                    <li><a href="https://volt-manex.vercel.app" target="_blank" rel="noopener">Volt AI</a></li>
+                    <li><a href="https://kepler-manexai.vercel.app" target="_blank" rel="noopener">Kepler AI</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -326,22 +329,22 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
 </footer>
 
 <script>
-  // Replace manex-api with your Worker's subdomain. This is the only place you need to edit.
+
   const WORKER = "https://cation-6a.manex-api.workers.dev";
   const TOKEN_KEY = "cation_session";
   const $ = (id) => document.getElementById(id);
 
-  // The sign-in buttons start on the Worker, which sends the browser back here.
+
   document.querySelectorAll("[data-path]").forEach((el) => {
     el.href = WORKER + el.dataset.path;
   });
 
-  // Show the live endpoint in the bot examples.
+
   document.querySelectorAll("[data-endpoint]").forEach((el) => {
     el.textContent = WORKER + "/v1/chat/completions";
   });
 
-  // ----- Passkeys -----
+
   function b64uToBuf(text) {
     const b64 = text.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(text.length / 4) * 4, "=");
     return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
@@ -503,7 +506,7 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
     try {
       await api("/auth/logout", { method: "POST" });
     } catch (err) {
-      // Even if the server call fails, the browser still forgets the token below.
+
     }
     localStorage.removeItem(TOKEN_KEY);
     $("key-box").hidden = true;
@@ -530,7 +533,7 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
       showMessage("Sign-in didn't work. Please try again.", true);
     }
 
-    // After sign-in, the Worker sends the browser back here with a one-time ticket in the URL.
+
     const ticket = new URLSearchParams(location.hash.slice(1)).get("ticket");
     if (ticket) {
       history.replaceState(null, "", location.pathname);
@@ -547,7 +550,7 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
         await showAccount();
         return;
       } catch {
-        // The saved sign-in has expired or was removed. Ask the visitor to sign in again.
+
         localStorage.removeItem(TOKEN_KEY);
       }
     }
@@ -556,6 +559,8 @@ client.on(&quot;messageCreate&quot;, async (msg) =&gt; {
 
   init();
 </script>
-<script src="assets/site.js?v=11" defer></script>
+<script src="assets/site.js?v=33" defer></script>
+<script src="assets/bg.js?v=8" defer></script>
+<script src="assets/parts.js?v=4" defer></script>
 </body>
 </html>

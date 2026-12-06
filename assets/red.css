@@ -1,0 +1,43 @@
+                                                                                                   
+                                                                                                
+:root{
+  --bg:#0B0508;--bg-deep:#070204;
+  --panel:#1C0D12;--panel-2:#2A1219;
+  --line:rgba(255,92,108,.13);--line-2:rgba(255,110,124,.26);
+  --crimson:#F0243A;--crimson-hi:#FF4A5E;--crimson-deep:#B30F27;
+  --silver:#E8C9CD;--silver-soft:#F4DCDF;--silver-mute:#A98A90;
+  --text-2:#D6B9BE;--text-3:#A98B91;
+  --glass:rgba(32,10,15,.64)}
+body::before{height:760px;background:radial-gradient(70% 90% at 50% 0%,rgba(240,36,58,.28),transparent 72%)}
+
+.section.alt{background:linear-gradient(180deg,rgba(240,36,58,.08),rgba(240,36,58,.02))}
+.band{background:radial-gradient(70% 130% at 50% 100%,rgba(240,36,58,.34),transparent 72%)}
+.marquee{background:linear-gradient(180deg,#0E0306,#14050A);border-top:1px solid rgba(240,36,58,.22);border-bottom-color:rgba(240,36,58,.22)}
+
+                       
+.wipe-crimson .wipe-panel{background:linear-gradient(135deg,#C8142D,#86091B)}
+.wipe-silver .wipe-panel{background:linear-gradient(135deg,#F0243A,#C21229);color:#fff}
+.wipe-silver .h-xl{color:#fff}
+.wipe-silver .body-lg{color:rgba(255,255,255,.88)}
+.wipe-silver .idx{color:#fff}
+
+                 
+.timeline time,.prod-tag{color:var(--crimson-hi)}
+.timeline li{border-color:rgba(240,36,58,.2)}
+.step-num{color:#fff;border-color:rgba(240,36,58,.55);background:rgba(240,36,58,.16)}
+.tile{border-color:rgba(240,36,58,.22)}
+.tile:hover{border-color:rgba(255,74,94,.6)}
+.chips li{border-color:rgba(240,36,58,.32);background:rgba(240,36,58,.08)}
+.btn-primary{background:linear-gradient(135deg,#FF3B50,#E01A31);box-shadow:0 10px 30px -12px rgba(240,36,58,.7)}
+.faq details{border-color:rgba(240,36,58,.2)}
+::selection{background:#F0243A;color:#fff}
+
+                                                                            
+html.paged{scroll-behavior:auto;overscroll-behavior-y:none}
+
+                                                                                                    
+@media (min-width:861px){
+  html.paged .h-xl{font-size:clamp(36px,min(5.6vw,8.2vh),80px);margin-bottom:20px}
+  html.paged .timeline li{padding:15px 0}
+}
+.wipe-crimson .idx{color:rgba(255,255,255,.72)}
